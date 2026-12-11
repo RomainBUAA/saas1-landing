@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRODUCT_NAME — Amazon review insights and FBA margin, in your browser</title>
+<meta name="description" content="PRODUCT_NAME is a Chrome side panel for Amazon.com sellers: read ASIN, price, rating, review count and BSR from the page you are on, estimate rough FBA margin, and turn selected 1–2 star reviews into a 5-point pain summary. Free tier included.">
+<link rel="canonical" href="https://reviewharbor.romain-ai.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PRODUCT_NAME — Amazon review insights for sellers">
+<meta property="og:description" content="ASIN, price, rating, BSR and rough FBA margin from the page you are on. Selected 1–2 star reviews become a structured pain-point summary. Data stays in your browser until you ask for analysis.">
+<meta property="og:url" content="https://reviewharbor.romain-ai.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PRODUCT_NAME",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Chrome (Manifest V3)",
+  "description": "Chrome extension for Amazon.com sellers: page-level product facts, rough FBA margin estimate, and an AI summary of user-selected 1-2 star reviews.",
+  "offers": [
+    {"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"},
+    {"@type": "Offer", "name": "Pro", "price": "19", "priceCurrency": "USD"},
+    {"@type": "Offer", "name": "Team", "price": "39", "priceCurrency": "USD"}
+  ]
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <span class="brand">PRODUCT_NAME</span>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Amazon reviews, read for you</h1>
+    <p class="sub">A Chrome side panel for Amazon.com sellers. See the product facts on the page you are already looking at, estimate rough FBA margin, and turn the 1–2 star reviews you pick into a short, structured list of what buyers actually complain about.</p>
+    <a class="cta" href="https://chromewebstore.google.com/" rel="noopener">Add to Chrome (Free 10 insights)</a>
+    <p class="note">No card for the free tier. Works on amazon.com only, in English.</p>
+  </section>
+
+  <section class="shot">
+    <!-- Screenshot slot: 1280x800. Replace with assets/panel-product.png before launch. -->
+    <div class="shot-slot" role="img" aria-label="Side panel on a product page showing ASIN, price, rating, review count, BSR, margin fields and the review insight button">
+      <span>Screenshot slot 1280×800 — side panel on a product page</span>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>What it does</h2>
+    <div class="grid">
+      <article>
+        <h3>Page facts, no copy-paste</h3>
+        <p>ASIN, current price, star rating, review count and BSR, read from the page you have open. Export the rows you keep to CSV.</p>
+      </article>
+      <article>
+        <h3>Rough FBA margin</h3>
+        <p>Pick a size tier, enter your landed cost, and see a quick margin estimate next to the listing. It is an estimate, not an official Amazon fee quote.</p>
+      </article>
+      <article>
+        <h3>1–2 star reviews, summarised</h3>
+        <p>Choose the critical reviews you care about (up to 40), press analyse, and get top 5 pain points plus suggested product changes and listing angles in about 30 seconds.</p>
+      </article>
+      <article>
+        <h3>Nothing runs in the background</h3>
+        <p>No trackers, no ads, no review prompts. Nothing leaves your browser until you press the analyse button, and only the review text you selected is sent.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How it works</h2>
+    <ol class="steps">
+      <li><strong>Open a listing.</strong> Click the toolbar icon on an amazon.com product or search page.</li>
+      <li><strong>Pick critical reviews.</strong> The panel shows the critical reviews it can see. Ask for more and it will request the next review pages from your own browser session.</li>
+      <li><strong>Analyse.</strong> Only the selected review text is sent to our backend, which calls an LLM and returns JSON. Results appear in about 30 seconds and can be copied or exported.</li>
+    </ol>
+    <p class="fine">If Amazon asks you to sign in, we analyse the reviews already visible on the page and say so in the panel. We never guess or fabricate missing reviews.</p>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <p class="price">$0</p>
+        <p class="per">10 insights in total, per install</p>
+        <ul>
+          <li>Page facts and CSV export</li>
+          <li>Rough FBA margin calculator</li>
+          <li>10 AI review insights</li>
+        </ul>
+      </div>
+      <div class="plan featured">
+        <h3>Pro</h3>
+        <p class="price">$19<span>/mo</span></p>
+        <p class="per">150 insights per month, 1 device</p>
+        <ul>
+          <li>Everything in Free</li>
+          <li>150 insights each month</li>
+          <li>Markdown and CSV export of insights</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <h3>Team</h3>
+        <p class="price">$39<span>/mo</span></p>
+        <p class="per">600 insights per month, up to 5 devices</p>
+        <ul>
+          <li>Everything in Pro</li>
+          <li>600 insights each month</li>
+          <li>One license key, up to 5 browsers</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Paid plans are billed monthly in USD by Creem, our merchant of record, who also handles sales tax and can process refunds. Cancel any time from the receipt email; access runs to the end of the paid period.</p>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <details>
+      <summary>Which sites does it work on?</summary>
+      <p>amazon.com only, in the Chrome browser. Other marketplaces are not supported at launch, and the extension has no permission to read any other site.</p>
+    </details>
+    <details>
+      <summary>What exactly is sent to your server?</summary>
+      <p>Only the review text you select for analysis, plus the product facts shown in the panel (ASIN, title, price, rating). No browsing history, no cookies, no page HTML beyond what the panel reads. See the <a href="privacy.html">Privacy Policy</a>.</p>
+    </details>
+    <details>
+      <summary>Does it scrape Amazon?</summary>
+      <p>No. The extension reads the page in your own browser, and the backend never requests Amazon. Review pagination, when you ask for it, is fetched by your browser from amazon.com.</p>
+    </details>
+    <details>
+      <summary>How accurate is the margin estimate?</summary>
+      <p>It is a rough guide built from the size tier and referral fee you select plus the cost you type in. Amazon's real fees, storage and shipping vary. Use it to compare products, not to book accounts.</p>
+    </details>
+    <details>
+      <summary>What happens when I run out of insights?</summary>
+      <p>The panel shows your remaining count. On Free you can keep using page facts, the calculator and CSV export; upgrading adds monthly insights.</p>
+    </details>
+    <details>
+      <summary>Do you have an Amazon Associates or seller affiliation?</summary>
+      <p>PRODUCT_NAME is an independent tool. It is not affiliated with, endorsed by, or sponsored by Amazon.com, Inc. "Amazon" and "FBA" are used only to describe compatibility.</p>
+    </details>
+  </section>
+
+  <section class="contact">
+    <h2>Contact</h2>
+    <p>Questions, refunds, data deletion: <a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a>. We answer within two business days.</p>
+  </section>
+</main>
+
+<footer>
+  <p>PRODUCT_NAME · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a></p>
+  <p class="fine">Not affiliated with Amazon.com, Inc. or its subsidiaries.</p>
+</footer>
+</body>
+</html>
