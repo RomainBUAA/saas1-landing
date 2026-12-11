@@ -37,13 +37,13 @@
   <ul>
     <li>The review text you selected (up to 40 reviews), with rating, title and date for each.</li>
     <li>The product facts displayed in the panel for that ASIN (title, price, rating).</li>
-    <li>A random install ID created by the extension, used to count your free and paid insights.</li>
-    <li>Your license key, if you activated a paid plan.</li>
+    <li>A random installation ID issued and signed by our server, used to count insights and bind an activated subscription.</li>
+    <li>The installation ID and product identifiers required to activate or manage a license. The license key is sent only to Creem through our server and is stored by us as a one-way hash.</li>
   </ul>
-  <p>We do not send the page HTML, your account details, your Amazon identity, or anything from other sites. If you never press <em>Analyse</em>, nothing is uploaded.</p>
+  <p>We do not send the page HTML, your account details, your Amazon identity, or anything from other sites. If you never press <em>Analyse</em>, review text is not uploaded. If you choose to activate or manage a paid license, the license key and signed installation ID are sent to our Worker so it can contact Creem; we store the key only as a one-way hash.</p>
 
   <h2>4. What stays on your device</h2>
-  <p>Your install ID, license key and remaining insight count are stored in the extension's local storage in your browser. Clearing that storage or removing the extension deletes them.</p>
+  <p>Your signed install ID and, after you choose to save it, your license key are stored in the extension's local storage in your browser. The server is authoritative for your remaining allowance. Clearing that storage or removing the extension deletes them.</p>
 
   <h2>5. How we use it</h2>
   <ul>
@@ -79,7 +79,7 @@
 
   <h2>11. Your choices and rights</h2>
   <ul>
-    <li><strong>Delete your install data:</strong> remove the extension or clear its storage, then email us your install ID to have our counters and license binding removed.</li>
+    <li><strong>Delete your install data:</strong> email us with your install ID to request deletion of server-side counters and license binding; clearing extension storage does not reset server-side limits.</li>
     <li><strong>Access or correct:</strong> request a copy of what we hold for you.</li>
     <li><strong>Object or erase (GDPR, UK GDPR, CCPA and similar):</strong> we respond within 30 days, and within 45 days for California requests.</li>
   </ul>
