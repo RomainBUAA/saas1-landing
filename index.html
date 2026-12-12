@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ReviewHarbor — Amazon review insights and FBA margin, in your browser</title>
-<meta name="description" content="ReviewHarbor is a Chrome side panel for Amazon.com sellers: read ASIN, price, rating, review count and BSR from the page you are on, estimate rough FBA margin, and turn selected 1–2 star reviews into a 5-point pain summary. Free tier included.">
+<title>ReviewHarbor — 30s Amazon review insights and product facts ($19/mo, zero ads)</title>
+<meta name="description" content="A clean Chrome side panel for Amazon.com sellers. Turn selected 1–2 star reviews into top 5 pain points, product fixes and listing angles in about 30 seconds, plus ASIN, price, rating and BSR from the page you already have open and a rough FBA margin estimate. Zero ads, zero overlays. Free 10 insights, then $19/mo.">
 <link rel="canonical" href="https://reviewharbor.romain-ai.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ReviewHarbor — Amazon review insights for sellers">
-<meta property="og:description" content="ASIN, price, rating, BSR and rough FBA margin from the page you are on. Selected 1–2 star reviews become a structured pain-point summary. Data stays in your browser until you ask for analysis.">
+<meta property="og:title" content="ReviewHarbor — 30s Amazon review insights without the $99–$129/mo bloat">
+<meta property="og:description" content="Clean Chrome side panel for Amazon.com sellers: AI insights on the 1–2 star reviews you select, ASIN/price/rating/BSR facts, rough FBA margin and one-click CSV export. Zero ads, zero overlays. Free 10 insights, then $19/mo.">
 <meta property="og:url" content="https://reviewharbor.romain-ai.com/">
+<meta property="og:image" content="https://reviewharbor.romain-ai.com/assets/promo-440x280.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -20,7 +21,7 @@
   "name": "ReviewHarbor",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Chrome (Manifest V3)",
-  "description": "Chrome extension for Amazon.com sellers: page-level product facts, rough FBA margin estimate, and an AI summary of user-selected 1-2 star reviews.",
+  "description": "Chrome side panel for Amazon.com sellers: page-level product facts, a rough FBA margin estimate, and a structured summary of the 1-2 star reviews the user selects.",
   "offers": [
     {"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"},
     {"@type": "Offer", "name": "Pro", "price": "19", "priceCurrency": "USD"},
@@ -35,22 +36,46 @@
   <nav>
     <a href="#features">Features</a>
     <a href="#pricing">Pricing</a>
+    <a href="#compare">Compare</a>
     <a href="#faq">FAQ</a>
   </nav>
 </header>
 
 <main>
   <section class="hero">
-    <h1>Amazon reviews, read for you</h1>
-    <p class="sub">A Chrome side panel for Amazon.com sellers. See the product facts on the page you are already looking at, estimate rough FBA margin, and turn the 1–2 star reviews you pick into a short, structured list of what buyers actually complain about.</p>
-    <a class="cta" href="https://chromewebstore.google.com/" rel="noopener">Add to Chrome (Free 10 insights)</a>
-    <p class="note">No card for the free tier. Works on amazon.com only, in English.</p>
+    <p class="eyebrow">Chrome MV3 side panel, built for Amazon.com sellers</p>
+    <h1>Turn competitor 1–2 star Amazon reviews into product fixes in 30 seconds, for $19/mo, not $99+.</h1>
+    <p class="sub">ReviewHarbor is a clean Chrome side panel for Amazon.com sellers. Read ASIN, price, rating and review count from the page you already have open (plus BSR on a product page), check a rough FBA margin, and turn up to 40 selected 1–2 star reviews into top 5 pain points, product improvements and listing angles. Zero ads, zero overlays on product thumbnails.</p>
+    <a class="cta" href="https://chromewebstore.google.com/" rel="noopener">Add to Chrome, start with 10 free insights</a>
+    <p class="note">No card for the free tier. amazon.com only, US English. Cancel a paid plan any time.</p>
+    <ul class="trust">
+      <li><strong>Zero page clutter.</strong> Runs inside Chrome's native side panel. No banners in your Amazon header, no widgets over search thumbnails, no "rate us" popups.</li>
+      <li><strong>Minimal permissions.</strong> Two permissions and amazon.com only. No all-sites access, no browsing history, no background crawling.</li>
+      <li><strong>Local first.</strong> Nothing leaves your browser until you press Analyze, and then only the review text you selected, up to 40 reviews per run.</li>
+      <li><strong>Flat monthly billing.</strong> $19/mo Pro or $39/mo Team through Creem, the merchant of record. No annual contract required.</li>
+    </ul>
   </section>
 
   <section class="shot">
-    <!-- Screenshot slot: 1280x800. Replace with assets/panel-product.png before launch. -->
-    <div class="shot-slot" role="img" aria-label="Side panel on a product page showing ASIN, price, rating, review count, BSR, margin fields and the review insight button">
-      <span>Screenshot slot 1280×800 — side panel on a product page</span>
+    <img src="assets/panel-product.png" width="1280" height="800" loading="lazy" alt="The ReviewHarbor side panel beside an Amazon product page, showing ASIN, price, rating, review count, Best Sellers Rank and a rough FBA margin estimate">
+    <p class="fine">The side panel on a saved copy of a public amazon.com listing. Sample data, not a seller account.</p>
+  </section>
+
+  <section id="why">
+    <h2>Built for sellers tired of paying enterprise prices for noisy extensions</h2>
+    <div class="grid">
+      <article>
+        <h3>No $99–$129/mo multi-platform tax</h3>
+        <p>Large all-in-one suites retired their entry tiers and bundle marketplace and PPC modules many sellers never open. ReviewHarbor covers what lean Amazon sellers use daily, at a flat monthly price.</p>
+      </article>
+      <article>
+        <h3>No ads, no rating popups</h3>
+        <p>You should not have to fight promotional banners in your Amazon header or "please rate us" popups while researching products. ReviewHarbor stays quiet in the side panel until you open it.</p>
+      </article>
+      <article>
+        <h3>Your Amazon pages stay as they are</h3>
+        <p>No widgets are injected into Amazon's search grid or product pages. ReviewHarbor reads the page you have open and draws its results in the panel, so thumbnails and layout stay untouched.</p>
+      </article>
     </div>
   </section>
 
@@ -58,20 +83,20 @@
     <h2>What it does</h2>
     <div class="grid">
       <article>
+        <h3>1–2 star reviews, summarised</h3>
+        <p>Select up to 40 critical reviews on a product page and press Analyze. In about 30 seconds you get the top 5 recurring pain points, concrete product changes, and listing angles that answer the complaint. Copy it or export Markdown and CSV.</p>
+      </article>
+      <article>
         <h3>Page facts, no copy-paste</h3>
-        <p>ASIN, current price, star rating, review count and BSR, read from the page you have open. Export the rows you keep to CSV.</p>
+        <p>A product page gives ASIN, current price, star rating, review count and Best Sellers Rank. A search results page gives ASIN, title, price, stars, review count and the sponsored flag for each row. Export what you keep to CSV.</p>
       </article>
       <article>
         <h3>Rough FBA margin</h3>
-        <p>Pick a size tier, enter your landed cost, and see a quick margin estimate next to the listing. It is an estimate, not an official Amazon fee quote.</p>
+        <p>Type your landed unit cost and inbound shipping and see an approximate margin beside the listing, using an indicative size-tier fee table and a fixed 15% referral rate. It is a screening estimate, not an official Amazon fee quote, and it cannot see the real size tier or the fee breakdown of the specific listing.</p>
       </article>
       <article>
-        <h3>1–2 star reviews, summarised</h3>
-        <p>Choose the critical reviews you care about (up to 40), press analyse, and get top 5 pain points plus suggested product changes and listing angles in about 30 seconds.</p>
-      </article>
-      <article>
-        <h3>Nothing runs in the background</h3>
-        <p>No trackers, no ads, no review prompts. Nothing leaves your browser until you press the analyse button, and only the review text you selected is sent.</p>
+        <h3>Nothing sent until you ask</h3>
+        <p>Page facts, the margin estimate and CSV export run in your browser. Nothing is uploaded until you press Analyze, and then only the review text you selected. No trackers, no analytics, no ads.</p>
       </article>
     </div>
   </section>
@@ -79,87 +104,173 @@
   <section aria-labelledby="how">
     <h2 id="how">How it works</h2>
     <ol class="steps">
-      <li><strong>Open a listing.</strong> Click the toolbar icon on an amazon.com product or search page.</li>
-      <li><strong>Pick critical reviews.</strong> The panel shows the critical reviews it can see. Ask for more and it will request the next review pages from your own browser session.</li>
-      <li><strong>Analyse.</strong> Only the selected review text is sent to our backend, which calls an LLM and returns JSON. Results appear in about 30 seconds and can be copied or exported.</li>
+      <li><strong>Open a page.</strong> Click the toolbar icon on an amazon.com search or product page. The side panel shows the page facts locally.</li>
+      <li><strong>Pick the critical reviews.</strong> Check the 1–2 star reviews you want to study, or press one button to load up to two more review pages through your own browser session. Leave out noise like shipping complaints so the summary focuses on the product.</li>
+      <li><strong>Analyse.</strong> Only the selected review text is sent (up to 40 reviews). Results come back in about 30 seconds and can be copied or exported as Markdown or CSV.</li>
     </ol>
-    <p class="fine">If Amazon asks you to sign in, we analyse the reviews already visible on the page and say so in the panel. We never guess or fabricate missing reviews.</p>
+    <p class="fine">If Amazon asks you to sign in before it will show more reviews, ReviewHarbor analyses the reviews already visible on the page and tells you so in the panel. It never guesses or fills in missing reviews.</p>
   </section>
 
   <section id="pricing">
-    <h2>Pricing</h2>
+    <h2>Simple flat pricing. Start free, no card.</h2>
     <div class="plans">
       <div class="plan">
         <h3>Free</h3>
         <p class="price">$0</p>
-        <p class="per">10 insights in total, per install</p>
+        <p class="per">10 AI insights in total, per install</p>
         <ul>
           <li>Page facts and CSV export</li>
-          <li>Rough FBA margin calculator</li>
-          <li>10 AI review insights</li>
+          <li>Rough FBA margin estimate</li>
+          <li>10 full AI review insights</li>
+          <li>No credit card</li>
         </ul>
       </div>
       <div class="plan featured">
         <h3>Pro</h3>
         <p class="price">$19<span>/mo</span></p>
-        <p class="per">150 insights per month, 1 device</p>
+        <p class="per">150 AI insights per month, 1 device</p>
         <ul>
           <li>Everything in Free</li>
           <li>150 insights each month</li>
-          <li>Markdown and CSV export of insights</li>
+          <li>Copy, Markdown and CSV export of the insight</li>
+          <li>License key activates instantly</li>
         </ul>
       </div>
       <div class="plan">
         <h3>Team</h3>
         <p class="price">$39<span>/mo</span></p>
-        <p class="per">600 insights per month, up to 5 devices</p>
+        <p class="per">600 AI insights per month, up to 5 devices</p>
         <ul>
           <li>Everything in Pro</li>
-          <li>600 insights each month</li>
+          <li>600 insights each month, shared</li>
           <li>One license key, up to 5 browsers</li>
+          <li>Swap devices inside the panel</li>
         </ul>
       </div>
     </div>
-    <p class="fine">Paid plans are billed monthly in USD by Creem, our merchant of record, who also handles sales tax and can process refunds. Cancel any time from the receipt email; access runs to the end of the paid period.</p>
+    <p class="fine">Payments and sales tax are handled by Creem, our merchant of record. After checkout, paste your license key in the side panel under Subscription and devices to unlock Pro or Team. Plans renew monthly and can be cancelled any time; access runs to the end of the paid period.</p>
+  </section>
+
+  <section id="compare">
+    <h2>How ReviewHarbor compares with $49–$129/mo Amazon tools</h2>
+    <div class="table-wrap">
+      <table class="compare">
+        <caption class="fine">Public list prices, checked on the vendors' own pricing pages. Nothing here is an offer from those vendors.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Public pricing and scope</th>
+            <th scope="col">ReviewHarbor Pro</th>
+            <th scope="col">ReviewHarbor Team</th>
+            <th scope="col">Helium 10 Platinum</th>
+            <th scope="col">Jungle Scout Starter</th>
+            <th scope="col">VOC.ai Personal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Monthly price</th>
+            <td>$19</td>
+            <td>$39</td>
+            <td>$129</td>
+            <td>$49</td>
+            <td>$99</td>
+          </tr>
+          <tr>
+            <th scope="row">Yearly plan</th>
+            <td>Monthly only, no prepayment</td>
+            <td>Monthly only, no prepayment</td>
+            <td>$99/mo, $1,188 prepaid</td>
+            <td>$29/mo, $348 prepaid</td>
+            <td>$999 prepaid</td>
+          </tr>
+          <tr>
+            <th scope="row">What you are buying</th>
+            <td>Page facts, rough FBA margin, AI review insight</td>
+            <td>Same, shared across up to 5 browsers</td>
+            <td>All-in-one suite: keyword research, rank tracking, PPC tools</td>
+            <td>All-in-one suite: sales estimates, keyword data, shopper trends</td>
+            <td>Review analysis tool</td>
+          </tr>
+          <tr>
+            <th scope="row">Amazon.com only, one workflow</th>
+            <td>✓</td>
+            <td>✓</td>
+            <td>No, also Walmart and TikTok Shop modules</td>
+            <td>Amazon sales estimates and keyword data across 8 marketplaces</td>
+            <td>Review analysis, plus API and MCP plans</td>
+          </tr>
+          <tr>
+            <th scope="row">Free tier, no card</th>
+            <td>✓ 10 insights</td>
+            <td>Start on Free</td>
+            <td>Free plan, limited extension access</td>
+            <td>No free plan, 7-day refund window</td>
+            <td>Trial: 3 analyses in 3 days</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Pricing verified from public pages on Dec 12, 2026. Helium 10 and Jungle Scout are full all-in-one suites that include keyword databases, rank trackers and PPC tools that ReviewHarbor deliberately does not bundle. ReviewHarbor is for sellers who want lightweight Amazon.com page facts, a rough FBA margin check and fast AI insight on the critical reviews they pick, without paying for a suite. Prices and features change; check each vendor before you buy. All third-party names and trademarks belong to their respective owners.</p>
   </section>
 
   <section id="faq">
     <h2>FAQ</h2>
     <details>
-      <summary>Which sites does it work on?</summary>
-      <p>amazon.com only, in the Chrome browser. Other marketplaces are not supported at launch, and the extension has no permission to read any other site.</p>
+      <summary>Why is ReviewHarbor $19/mo when other Amazon seller tools cost $49 to $129/mo?</summary>
+      <p>Most suites charge for a large module set: marketplace dashboards, PPC automation, keyword databases. ReviewHarbor covers one workflow closely: clean page facts, a rough FBA margin check, and AI insight on the critical reviews you select. Fewer modules, one flat price.</p>
     </details>
     <details>
-      <summary>What exactly is sent to your server?</summary>
-      <p>Only the review text you select for analysis, plus the product facts shown in the panel (ASIN, title, price, rating). No browsing history, no cookies, no page HTML beyond what the panel reads. See the <a href="privacy.html">Privacy Policy</a>.</p>
+      <summary>Does it replace a full Amazon suite?</summary>
+      <p>No, and it does not try to. For multi-year price history, large PPC campaigns or reverse-ASIN keyword databases, a full suite still has its place. ReviewHarbor replaces the slow parts of manual competitor review reading and quick product screening.</p>
     </details>
     <details>
-      <summary>Does it scrape Amazon?</summary>
-      <p>No. The extension reads the page in your own browser, and the backend never requests Amazon. Review pagination, when you ask for it, is fetched by your browser from amazon.com.</p>
+      <summary>What happens after the 10 free insights are used?</summary>
+      <p>You are not locked out of the local tools. Page facts, the rough FBA margin estimate and CSV export keep working. The Analyze button asks you to add a license key for Pro or Team.</p>
+    </details>
+    <details>
+      <summary>What if Amazon asks me to sign in before showing more reviews?</summary>
+      <p>Amazon often gates deep review pagination behind a sign-in. ReviewHarbor fetches up to two extra review pages through your own browser session when you ask for them. If Amazon requires a sign-in, it analyses the reviews already visible and says so plainly. It never guesses or fabricates missing reviews.</p>
+    </details>
+    <details>
+      <summary>Does it slow down Amazon or cover product images?</summary>
+      <p>No. It runs inside Chrome's side panel and reads the page you have open. It does not inject banners, widgets or popups into Amazon's layout.</p>
+    </details>
+    <details>
+      <summary>What data leaves my browser, and what permissions does it need?</summary>
+      <p>Two permissions, sidePanel and storage, plus access to amazon.com only. No browsing history, no other sites. Only the review text you select (up to 40 reviews per run) is sent when you press Analyze. To stop abuse, the server turns each request's IP address into a one-way hash and keeps only that hash with a daily counter. Details in the <a href="privacy.html">Privacy Policy</a>.</p>
     </details>
     <details>
       <summary>How accurate is the margin estimate?</summary>
-      <p>It is a rough guide built from the size tier and referral fee you select plus the cost you type in. Amazon's real fees, storage and shipping vary. Use it to compare products, not to book accounts.</p>
+      <p>It is a screening estimate: an indicative size-tier fee table, a fixed 15% referral rate, and the cost and shipping you type in. Real fees vary by exact dimensions, weight, category, storage season and inbound placement, so verify in Seller Central before you price anything.</p>
     </details>
     <details>
-      <summary>What happens when I run out of insights?</summary>
-      <p>The panel shows your remaining count. On Free you can keep using page facts, the calculator and CSV export; upgrading adds monthly insights.</p>
+      <summary>Which marketplaces are supported?</summary>
+      <p>Version 1 supports amazon.com, United States, English. Other marketplaces may follow based on demand.</p>
     </details>
     <details>
-      <summary>Do you have an Amazon Associates or seller affiliation?</summary>
-      <p>ReviewHarbor is an independent tool. It is not affiliated with, endorsed by, or sponsored by Amazon.com, Inc. "Amazon" and "FBA" are used only to describe compatibility.</p>
+      <summary>How does the Team plan's 5-device limit work?</summary>
+      <p>One license key, 600 shared insights a month, up to 5 active Chrome browsers. If someone changes laptops or leaves, deactivate the old browser in the panel to free a slot.</p>
+    </details>
+    <details>
+      <summary>How do billing, cancellation and refunds work?</summary>
+      <p>Creem, the merchant of record, charges monthly until you cancel. If a subscription becomes past due, unpaid or refunded, paid insight access returns to the free tier immediately, with no prorated refund, as set out in the <a href="terms.html">Terms of Service</a>.</p>
+    </details>
+    <details>
+      <summary>Is this an official Amazon tool?</summary>
+      <p>No. ReviewHarbor is an independent tool. It is not affiliated with, endorsed by or sponsored by Amazon.com, Inc. "Amazon" and "FBA" are used only to describe compatibility.</p>
     </details>
   </section>
 
   <section class="contact">
     <h2>Contact</h2>
     <p>Questions, refunds, data deletion: <a href="mailto:tanlun678@gmail.com">tanlun678@gmail.com</a>. We answer within two business days.</p>
+    <p><a class="cta" href="https://chromewebstore.google.com/" rel="noopener">Add ReviewHarbor to Chrome, 10 free insights</a></p>
   </section>
 </main>
 
 <footer>
   <p>ReviewHarbor · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:tanlun678@gmail.com">tanlun678@gmail.com</a></p>
-  <p class="fine">Not affiliated with Amazon.com, Inc. or its subsidiaries.</p>
+  <p class="fine">Not affiliated with Amazon.com, Inc. or its subsidiaries. All third-party names and trademarks belong to their respective owners.</p>
 </footer>
 </body>
 </html>
