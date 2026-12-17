@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Export Amazon Reviews to CSV for Excel &amp; Sheets (2026)</title>
+<meta name="description" content="Export selected Amazon product reviews from an open amazon.com page to a clean CSV for Excel or Google Sheets—no Seller Central login or scraping setup.">
+<link rel="canonical" href="https://reviewharbor.romain-ai.com/guides/export-amazon-reviews-to-csv.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Export Amazon Reviews to CSV for Excel &amp; Sheets (2026)">
+<meta property="og:description" content="Export selected Amazon product reviews from an open amazon.com page to a clean CSV for Excel or Google Sheets—no Seller Central login or scraping setup.">
+<meta property="og:url" content="https://reviewharbor.romain-ai.com/guides/export-amazon-reviews-to-csv.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.guide{max-width:860px;overflow-wrap:anywhere}
+.guide h2{margin-top:0;margin-bottom:12px}
+.guide p,.guide li{color:var(--muted)}
+.guide strong{color:var(--text)}
+.guide .lead{font-size:18px;color:var(--text);max-width:720px}
+.guide section{padding:32px 0}
+.guide .table-wrap{margin:16px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow-x:auto}
+.guide table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:14px}
+.guide th,.guide td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;color:var(--muted)}
+.guide thead th{color:var(--text);background:#1c202a;font-size:13px}
+.guide tbody th{color:var(--text);font-weight:600}
+.guide tr:last-child td,.guide tr:last-child th{border-bottom:0}
+.guide .callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:14px 16px;margin:16px 0}
+.guide .callout p{margin:0}
+.guide .steps li{margin-bottom:16px}
+.guide .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.guide .cta-row .cta{margin-top:0;white-space:normal;text-align:center}
+.guide .back{font-size:14px}
+@media(max-width:600px){.guide .lead{font-size:16px}.guide table{font-size:13px}.guide th,.guide td{padding:9px 7px}.guide .cta-row{display:block}.guide .cta-row .cta{margin:0 0 12px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://reviewharbor.romain-ai.com/guides/export-amazon-reviews-to-csv.html#article",
+      "headline": "How to Export Amazon Reviews to CSV (Clean Spreadsheet Workflow)",
+      "description": "Export selected Amazon product reviews from an open amazon.com page to a clean CSV for Excel or Google Sheets—no Seller Central login or scraping setup.",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://reviewharbor.romain-ai.com/guides/export-amazon-reviews-to-csv.html"
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Organization",
+        "name": "ReviewHarbor",
+        "url": "https://reviewharbor.romain-ai.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ReviewHarbor",
+        "url": "https://reviewharbor.romain-ai.com/"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://reviewharbor.romain-ai.com/guides/export-amazon-reviews-to-csv.html#howto",
+      "name": "Export selected Amazon reviews to CSV for Excel or Google Sheets",
+      "description": "Export selected Amazon product reviews from an open amazon.com page to a clean CSV for Excel or Google Sheets—no Seller Central login or scraping setup.",
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "ReviewHarbor for Chrome"
+        },
+        {
+          "@type": "HowToTool",
+          "name": "Excel or Google Sheets"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Open a public amazon.com page",
+          "text": "Open an amazon.com public product or review page in Chrome. Work only with reviews already available on that page; this is not an automatic cross-page scraper.",
+          "url": "https://reviewharbor.romain-ai.com/guides/export-amazon-reviews-to-csv.html#step-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Select up to 40 low-star reviews",
+          "text": "Open the ReviewHarbor Chrome side panel or popup and select up to 40 relevant 1–2 star reviews from the current page.",
+          "url": "https://reviewharbor.romain-ai.com/guides/export-amazon-reviews-to-csv.html#step-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Click Analyze",
+          "text": "Click Analyze to generate a pain-point summary with issue buckets and original customer quotes. Only the selected review text is sent when you click Analyze.",
+          "url": "https://reviewharbor.romain-ai.com/guides/export-amazon-reviews-to-csv.html#step-3"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Export and open your CSV",
+          "text": "Export the analysis as a clean CSV and open it in Excel or Google Sheets. Check the available columns, add your own Issue Bucket labels where needed, and build a pivot table.",
+          "url": "https://reviewharbor.romain-ai.com/guides/export-amazon-reviews-to-csv.html#step-4"
+        }
+      ],
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Organization",
+        "name": "ReviewHarbor",
+        "url": "https://reviewharbor.romain-ai.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ReviewHarbor",
+        "url": "https://reviewharbor.romain-ai.com/"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">ReviewHarbor</a>
+  <nav aria-label="Main navigation"><a href="/">Home</a><a href="/guides/amazon-1-star-review-analysis.html">Review Analysis Guide</a></nav>
+</header>
+<main class="guide">
+  <h1>How to Export Amazon Reviews to CSV (Clean Spreadsheet Workflow)</h1>
+  <p class="lead">Need competitor or own-product Amazon reviews in Excel or Google Sheets for pain-point analysis, a weekly review, or a supplier brief? Manual copy-and-paste breaks columns and loses context. Heavy scraping setups can introduce login friction and account restrictions. Start with a small, selected sample from an open amazon.com page instead.</p>
+  <p class="fine">Published December 17, 2026 · ReviewHarbor · For amazon.com sellers</p>
+  <section aria-labelledby="clean-columns">
+    <h2 id="clean-columns">Why clean CSV columns matter more than raw bulk dumps</h2>
+    <p>Most listing decisions do not need thousands of mixed reviews scraped across pages. A clean table of high-signal 1–2 star complaints is easier to filter, compare, and discuss with a supplier. Keep the buyer’s wording beside your own tags so a summary does not erase the evidence.</p>
+    <p>With a prepared sample, a five-minute spreadsheet pass can group likely return drivers such as fit, quality control, packaging, and function. That is a workflow target, not a guaranteed result or a claim that a small sample represents every buyer. Read the original comments before deciding what to change.</p>
+  </section>
+  <section aria-labelledby="csv-schema">
+    <h2 id="csv-schema">Recommended CSV schema for Excel &amp; Google Sheets pivot tables</h2>
+    <p>This is a <strong>standard analysis template</strong>, not a customer dataset or a promise that every source page or exported file contains every field. Check your CSV headers first. Add missing analysis columns manually, and leave unavailable source details blank rather than inventing them.</p>
+    <div class="table-wrap" role="region" aria-label="Recommended spreadsheet columns" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Column Name</th><th scope="col">What It Captures</th><th scope="col">How Sellers Use It in Excel or Sheets</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Rating</th><td>Star score (1–5)</td><td>Filter down to 1–2 star defect clusters</td></tr>
+          <tr><th scope="row">Title</th><td>Short buyer headline</td><td>Scan recurring complaint wording for listing copy</td></tr>
+          <tr><th scope="row">Date</th><td>Review publish date</td><td>Spot recent batch QC regressions vs old issues</td></tr>
+          <tr><th scope="row">Verified Purchase</th><td>Verified badge flag</td><td>Prioritize confirmed buyers over unverified noise; the badge is context, not proof of accuracy</td></tr>
+          <tr><th scope="row">Review Text</th><td>Buyer comment body</td><td>Pull exact customer quotes for A+ callouts and supplier briefs; do not present competitor quotes as testimonials for your product</td></tr>
+          <tr><th scope="row">Issue Bucket</th><td>Root-cause tag (Fit, QC, Packaging, Function)</td><td>Build a 1-click pivot chart of top defect drivers once your tags and pivot are configured</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>In Excel, use <strong>Data → From Text/CSV</strong> if opening the file directly mixes columns or characters. In Google Sheets, use <strong>File → Import</strong> and select the CSV separator. Keep review text as text, not formulas. Then count rows by Issue Bucket in a pivot table, optionally filtering by Rating or Date. Counts describe only your selected sample.</p>
+  </section>
+  <section aria-labelledby="csv-workflow">
+    <h2 id="csv-workflow">4-step workflow to export Amazon reviews to CSV right in Chrome</h2>
+    <ol class="steps">
+      <li id="step-1"><strong>Open a public amazon.com page.</strong> Open an amazon.com public product or review page in Chrome. Work only with reviews already available on that page; this is not an automatic cross-page scraper.</li>
+      <li id="step-2"><strong>Select up to 40 low-star reviews.</strong> Open the ReviewHarbor Chrome side panel or popup and select up to 40 relevant 1–2 star reviews from the current page.</li>
+      <li id="step-3"><strong>Click Analyze.</strong> Click Analyze to generate a pain-point summary with issue buckets and original customer quotes. Only the selected review text is sent when you click Analyze.</li>
+      <li id="step-4"><strong>Export and open your CSV.</strong> Export the analysis as a clean CSV and open it in Excel or Google Sheets. Check the available columns, add your own Issue Bucket labels where needed, and build a pivot table.</li>
+    </ol>
+    <p>For consistent tags, use the <a href="/guides/amazon-1-star-review-analysis.html">1–2 star review 4-bucket analysis guide</a>. To turn the spreadsheet into listing and supplier actions, use the <a href="/guides/amazon-fba-competitor-review-pain-points.html">FBA competitor pain-point matrix</a>.</p>
+    <div class="callout"><p>ReviewHarbor does not automatically crawl multiple pages, bulk-fetch multiple ASINs in the background, or support marketplaces beyond amazon.com. If Amazon requires sign-in to reveal more reviews, work only with what is already visible; the tool does not bypass that restriction.</p></div>
+  </section>
+  <section aria-labelledby="try-free">
+    <h2 id="try-free">Try ReviewHarbor free on Chrome (no Seller Central login)</h2>
+    <p>ReviewHarbor reads only the currently open <strong>public amazon.com page</strong>. It needs no Seller Central login and injects no overlay into the page DOM. Use the Chrome side panel or popup to select <strong>up to 40 reviews rated 1–2 stars per analysis</strong>. Only the selected review text is sent when you click <strong>Analyze</strong>.</p>
+    <p>The free tier includes <strong>10 analyses with no card required</strong>. Export a focused sample, check the actual columns, and turn the evidence into a spreadsheet you can share with your team. No scraping setup or background collection is required.</p>
+    <div class="cta-row">
+      <a class="cta" href="https://chromewebstore.google.com/detail/reviewharbor/fmhaeiimgobkgoipekjmiipjhhfhaoce" rel="noopener noreferrer">Add ReviewHarbor to Chrome — 10 free analyses</a>
+      <a class="back" href="/">Back to ReviewHarbor</a>
+    </div>
+    <p class="fine">Read the <a href="../privacy.html">Privacy Policy</a> and <a href="../terms.html">Terms of Service</a> before using the tool.</p>
+  </section>
+</main>
+<footer>
+  <p><a href="/">ReviewHarbor</a> · <a href="/guides/amazon-1-star-review-analysis.html">Review Analysis Guide</a> · <a href="/guides/amazon-fba-competitor-review-pain-points.html">FBA Pain-Point Guide</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></p>
+  <p class="fine">Not affiliated with Amazon.com, Inc. or its subsidiaries. All third-party names and trademarks belong to their respective owners.</p>
+</footer>
+</body>
+</html>
