@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Amazon FBA Margin &amp; Fee Calculator (US 2026) — ReviewHarbor</title>
+<meta name="description" content="Calculate rough Amazon.com FBA fulfillment fees, 15% referral fee, dimensional weight, net profit per unit, margin %, and break-even price in seconds. Runs locally in your browser.">
+<link rel="canonical" href="https://reviewharbor.romain-ai.com/tools/amazon-fba-margin-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Amazon FBA Margin &amp; Fee Calculator (US 2026) — ReviewHarbor">
+<meta property="og:description" content="Calculate rough Amazon.com FBA fulfillment fees, 15% referral fee, dimensional weight, net profit per unit, margin %, and break-even price in seconds. Runs locally in your browser.">
+<meta property="og:url" content="https://reviewharbor.romain-ai.com/tools/amazon-fba-margin-calculator.html">
+<meta property="og:image" content="https://reviewharbor.romain-ai.com/assets/promo-440x280.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.calculator-page{max-width:1040px;overflow-wrap:anywhere}
+.intro{color:var(--muted);max-width:760px}
+.calc-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-top:24px}
+.calc-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}
+.calc-card h2{font-size:23px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fields label{font-size:14px;color:var(--muted);min-width:0}
+.fields input{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #596377;border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+.fields input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.presets{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 20px}
+.presets button{background:var(--card);color:var(--text);border:1px solid #596377;border-radius:8px;padding:10px 12px;font:inherit;cursor:pointer;text-align:left}
+.presets button:hover{border-color:var(--accent)}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0}
+.results div{min-width:0;border-bottom:1px solid var(--line);padding-bottom:12px}
+.results dt{color:var(--muted);font-size:13px}
+.results dd{font-size:21px;font-weight:600;margin:4px 0 0}
+.results #profit{color:var(--ok)}
+.results #profit.loss,#input-error{color:#ff9e9e}
+.disclaimer{padding:18px;border:1px solid #677381;border-left:4px solid var(--accent);border-radius:10px;margin:24px 0;color:var(--text)}
+.install-card{padding:22px;background:var(--card);border:1px solid var(--accent);border-radius:14px;margin-top:20px}
+.install-card h2{font-size:23px}
+.install-card p{color:var(--muted)}
+.calc-card .cta{white-space:normal}
+header.nav{flex-wrap:wrap;gap:8px}
+header.nav nav{display:flex;flex-wrap:wrap;gap:8px 16px}
+header.nav nav a{margin-left:0}
+@media(max-width:720px){.calc-layout{grid-template-columns:1fr}.calc-card{padding:18px}}
+@media(max-width:400px){.fields{grid-template-columns:1fr}.results dd{font-size:19px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ReviewHarbor Free Amazon FBA Margin Calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "url": "https://reviewharbor.romain-ai.com/tools/amazon-fba-margin-calculator.html"
+}
+</script>
+</head>
+<body>
+<header class="nav"><a class="brand" href="/">ReviewHarbor</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/guides/export-amazon-reviews-to-csv.html">CSV Export Guide</a></nav></header>
+<main class="calculator-page">
+<h1>Free Amazon FBA Margin &amp; Fee Calculator</h1>
+<p class="intro">Screen an amazon.com product with package dimensions, weight and unit costs. See indicative fulfillment and referral fees, net profit, margin, ROI and break-even price. All inputs stay in your browser; no login, payment or network request is needed for calculation.</p>
+<p><strong>Example Presets</strong> · Illustrative inputs, not actual products or seller results.</p>
+<div class="presets" aria-label="Example Presets"><button type="button" data-preset="accessory">Small Standard Accessory ($19.99)</button><button type="button" data-preset="home">Large Standard Home Item ($34.99)</button><button type="button" data-preset="bulky">Bulky Organizer ($59.99)</button></div>
+<div class="calc-layout">
+<form id="calculator" class="calc-card" aria-labelledby="inputs-heading" novalidate>
+<h2 id="inputs-heading">Your product inputs</h2>
+<p class="fine">Use packaged dimensions and weight. Exclude the separately entered inbound shipping amount from COGS to avoid double counting.</p>
+<div class="fields"><label for="price">Selling Price (USD)<input id="price" name="price" type="number" value="19.99" min="0.01" step="0.01" required></label>
+<label for="cost">Landed Unit Cost / COGS (USD)<input id="cost" name="cost" type="number" value="5" min="0" step="0.01" required></label>
+<label for="firstLeg">Inbound Shipping to FBA (USD)<input id="firstLeg" name="firstLeg" type="number" value="0.8" min="0" step="0.01" required></label>
+<label for="commissionPct">Referral Fee (%)<input id="commissionPct" name="commissionPct" type="number" value="15" min="0" step="0.1" required max="99.9"></label>
+<label for="lenIn">Package Length (inches)<input id="lenIn" name="lenIn" type="number" value="6" min="0.01" step="0.01" required></label>
+<label for="widIn">Package Width (inches)<input id="widIn" name="widIn" type="number" value="4" min="0.01" step="0.01" required></label>
+<label for="heiIn">Package Height (inches)<input id="heiIn" name="heiIn" type="number" value="0.5" min="0.01" step="0.01" required></label>
+<label for="weightLb">Actual Package Weight (lb)<input id="weightLb" name="weightLb" type="number" value="0.25" min="0.001" step="0.001" required></label></div>
+<p class="fine">Referral defaults to 15%; enter the applicable category rate (for example 8%, 12% or 17%). Minimum referral fee: $0.30.</p>
+<p id="input-error" role="alert"></p>
+</form>
+<div>
+<div class="calc-card" aria-labelledby="results-heading"><h2 id="results-heading">Estimated results</h2><dl class="results" aria-live="polite" aria-atomic="true"><div><dt>Detected FBA Size Tier</dt><dd id="tier">—</dd></div>
+<div><dt>Dimensional Weight (lb)</dt><dd id="dimWeight">—</dd></div>
+<div><dt>Actual Weight (lb)</dt><dd id="actualWeight">—</dd></div>
+<div><dt>Billable Weight (lb)</dt><dd id="billable">—</dd></div>
+<div><dt>Estimated FBA Fulfillment Fee</dt><dd id="fba">—</dd></div>
+<div><dt>Referral Fee</dt><dd id="referral">—</dd></div>
+<div><dt>Estimated Net Profit / Unit</dt><dd id="profit">—</dd></div>
+<div><dt>Net Margin</dt><dd id="margin">—</dd></div>
+<div><dt>ROI on COGS + Inbound Shipping</dt><dd id="roi">—</dd></div>
+<div><dt>Break-Even Price</dt><dd id="breakEven">—</dd></div></dl><p class="fine">ROI = net profit ÷ (COGS + inbound shipping). Billable weight is the larger of actual weight and L × W × H ÷ 139. Break-even includes the minimum referral fee; displayed currency rounds to cents.</p></div>
+<aside class="install-card"><h2>Tired of typing dimensions and prices by hand?</h2><p>Open the ReviewHarbor v1.0.1 Chrome MV3 side panel on an amazon.com product page to automatically read available ASIN, price, rating, BSR and dimensions for a rough FBA margin estimate. It preselects available 1–2 star reviews, up to 40 per run. Export selected reviews to CSV or click Analyze for a pain-point summary in about 30 seconds.</p><p>Start with 10 free analyses, no card required. Missing page details stay missing; verify the extracted inputs before using the estimate.</p><a class="cta" href="https://chromewebstore.google.com/detail/reviewharbor/fmhaeiimgobkgoipekjmiipjhhfhaoce" rel="noopener noreferrer">Add ReviewHarbor to Chrome — 10 free analyses</a></aside>
+</div>
+</div>
+<noscript><p class="disclaimer">Enable JavaScript to use the calculator. Inputs and calculations run only in your browser.</p></noscript>
+<aside class="disclaimer"><strong>Indicative estimate, not an Amazon quote.</strong> US amazon.com screening estimate based on published FBA size-tier bands (<a href="https://sell.amazon.com/pricing">sell.amazon.com/pricing</a>). This tool mirrors ReviewHarbor v1.0.1’s rate snapshot accessed December 11, 2026; the source marks the rates as needing verification. Excludes monthly storage, peak-season surcharges, low-inventory fees, PPC ads, and return processing fees. Always verify final fees in Amazon Seller Central Revenue Calculator. This is not an official Amazon calculator.</aside>
+<section><h2>Turn product research into action</h2><p><a href="/guides/amazon-1-star-review-analysis.html">1–2 star review analysis guide</a> · <a href="/guides/amazon-fba-competitor-review-pain-points.html">FBA competitor pain-point matrix</a> · <a href="/guides/export-amazon-reviews-to-csv.html">Export Amazon reviews to CSV</a></p><p><a href="/">Back to ReviewHarbor</a></p></section>
+</main>
+<footer><p><a href="/">ReviewHarbor</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></p><p class="fine">Not affiliated with Amazon.com, Inc. or its subsidiaries. All third-party trademarks belong to their owners.</p></footer>
+<script>
+const RATES = {
+  "source": "https://sell.amazon.com/pricing (FBA fulfillment fees, US)",
+  "accessed": "2026-12-11",
+  "status": "粗略估算",
+  "note": "档位边界按亚马逊公开的尺寸/重量分档；单价为美区公开费率表摘录，上线前须在 Seller Central「费用」页或 Revenue Calculator 核对一次，核对后只改本文件。未含旺季附加费、低库存费、仓储费、退货处理费。",
+  "needs_verification": true,
+  "currency": "USD",
+  "dim_divisor": 139,
+  "max_standard_lb": 20,
+  "tiers": {
+    "small_standard": {
+      "max": {
+        "lenIn": 15,
+        "widIn": 12,
+        "heiIn": 0.75,
+        "weightLb": 1
+      },
+      "bands": [
+        {
+          "maxLb": 0.125,
+          "fee": 3.06
+        },
+        {
+          "maxLb": 0.25,
+          "fee": 3.15
+        },
+        {
+          "maxLb": 0.375,
+          "fee": 3.24
+        },
+        {
+          "maxLb": 0.5,
+          "fee": 3.33
+        },
+        {
+          "maxLb": 0.625,
+          "fee": 3.43
+        },
+        {
+          "maxLb": 0.75,
+          "fee": 3.53
+        },
+        {
+          "maxLb": 0.875,
+          "fee": 3.6
+        },
+        {
+          "maxLb": 1,
+          "fee": 3.65
+        }
+      ]
+    },
+    "large_standard": {
+      "max": {
+        "lenIn": 18,
+        "widIn": 14,
+        "heiIn": 8,
+        "weightLb": 20
+      },
+      "bands": [
+        {
+          "maxLb": 0.25,
+          "fee": 3.68
+        },
+        {
+          "maxLb": 0.5,
+          "fee": 3.9
+        },
+        {
+          "maxLb": 0.75,
+          "fee": 4.15
+        },
+        {
+          "maxLb": 1,
+          "fee": 4.55
+        },
+        {
+          "maxLb": 1.25,
+          "fee": 4.99
+        },
+        {
+          "maxLb": 1.5,
+          "fee": 5.37
+        },
+        {
+          "maxLb": 1.75,
+          "fee": 5.52
+        },
+        {
+          "maxLb": 2,
+          "fee": 5.77
+        },
+        {
+          "maxLb": 2.5,
+          "fee": 6.05
+        },
+        {
+          "maxLb": 3,
+          "fee": 6.92
+        }
+      ],
+      "overLb": {
+        "baseFee": 6.92,
+        "baseLb": 3,
+        "stepLb": 0.25,
+        "stepFee": 0.08
+      }
+    },
+    "large_bulky": {
+      "max": {
+        "lenIn": 59,
+        "widIn": 59,
+        "heiIn": 59,
+        "weightLb": 50
+      },
+      "bands": [
+        {
+          "maxLb": 50,
+          "fee": 9.61
+        }
+      ],
+      "overLb": {
+        "baseFee": 9.61,
+        "baseLb": 50,
+        "stepLb": 1,
+        "stepFee": 0.38
+      }
+    },
+    "extra_large": {
+      "max": {
+        "lenIn": 999,
+        "widIn": 999,
+        "heiIn": 999,
+        "weightLb": 150
+      },
+      "bands": [
+        {
+          "maxLb": 150,
+          "fee": 26.33
+        }
+      ],
+      "overLb": {
+        "baseFee": 26.33,
+        "baseLb": 150,
+        "stepLb": 1,
+        "stepFee": 0.38
+      }
+    }
+  },
+  "commission": {
+    "default": 0.15,
+    "min": 0.3
+  }
+};
+
+
+
+const r2 = (v) => Math.round(v * 100) / 100;
+
+function billableWeightLb({ dimsIn, weightLb, divisor = RATES.dim_divisor }) {
+    const actual = Number(weightLb) || 0;
+    if (!dimsIn) return actual;
+    const { lenIn: l = 0, widIn: w = 0, heiIn: h = 0 } = dimsIn;
+    const dim = (l * w * h) / divisor;
+    return Math.max(actual, dim);
+}
+
+function sizeTier(dimsIn, weightLb) {
+    const t = RATES.tiers;
+    const fit = (name) => {
+        const m = t[name].max;
+        if (!dimsIn) return false;
+        const sides = [dimsIn.lenIn || 0, dimsIn.widIn || 0, dimsIn.heiIn || 0].sort((a, b) => b - a);
+        return sides[0] <= m.lenIn && sides[1] <= m.widIn && sides[2] <= m.heiIn && weightLb <= m.weightLb;
+    };
+    for (const n of ['small_standard', 'large_standard', 'large_bulky', 'extra_large']) if (fit(n)) return n;
+    return 'extra_large';
+}
+
+function fulfillmentFee({ dimsIn, weightLb } = {}) {
+    const bw = billableWeightLb({ dimsIn, weightLb });
+    const tier = sizeTier(dimsIn, bw);
+    const spec = RATES.tiers[tier];
+    let fee = null;
+    for (const b of spec.bands) if (bw <= b.maxLb) { fee = b.fee; break; }
+    if (fee == null) {
+        if (spec.overLb && bw > spec.overLb.baseLb) {
+            const steps = Math.ceil((bw - spec.overLb.baseLb) / spec.overLb.stepLb);
+            fee = spec.overLb.baseFee + steps * spec.overLb.stepFee;
+        } else fee = spec.overLb ? spec.overLb.baseFee : spec.bands[spec.bands.length - 1].fee;
+    }
+    return { fbaFee: r2(fee), tier, billableLb: r2(bw * 1000) / 1000 };
+}
+
+function estimateFba({ price, dimsIn, weightLb, category, commissionRate, cost = 0, firstLeg = 0 } = {}) {
+    const p = Number(price);
+    const missing = [];
+    if (!Number.isFinite(p) || p <= 0) missing.push('price');
+    const fee = fulfillmentFee({ dimsIn, weightLb });
+    const rate = Number.isFinite(Number(commissionRate)) ? Number(commissionRate) : RATES.commission.default;
+    const commission = r2(Math.max(p > 0 ? p * rate : 0, RATES.commission.min));
+    const c = Number(cost) || 0;
+    const fl = Number(firstLeg) || 0;
+    if (!dimsIn) missing.push('dimensions');
+    if (!Number(weightLb)) missing.push('weightLb');
+    const profit = Number.isFinite(p) && p > 0 ? r2(p - fee.fbaFee - commission - c - fl) : null;
+    return {
+        price: Number.isFinite(p) ? p : null,
+        fbaFee: fee.fbaFee,
+        tier: fee.tier,
+        billableLb: fee.billableLb,
+        commissionRate: rate,
+        commission,
+        cost: r2(c),
+        firstLeg: r2(fl),
+        profit,
+        marginPct: profit != null ? r2((profit / p) * 100) : null,
+        unitProfit: profit,
+        missing,
+        approx: true,
+        source: { url: RATES.source, accessed: RATES.accessed, status: RATES.status, needsVerification: RATES.needs_verification },
+    };
+}
+
+
+function calculate(values) {
+  const estimate = estimateFba(values);
+  const rate = estimate.commissionRate;
+  const capital = Number(values.cost) + Number(values.firstLeg);
+  const fixed = capital + estimate.fbaFee;
+  // Both commission branches must be covered: max(price * rate, minimum).
+  const breakEven = rate < 1 ? Math.max(fixed + RATES.commission.min, fixed / (1 - rate)) : null;
+  return { ...estimate,
+    dimWeightLb: values.dimsIn.lenIn * values.dimsIn.widIn * values.dimsIn.heiIn / RATES.dim_divisor,
+    actualWeightLb: values.weightLb,
+    roiPct: capital > 0 ? r2(estimate.profit / capital * 100) : null,
+    breakEven
+  };
+}
+
+
+const form = document.getElementById('calculator');
+const error = document.getElementById('input-error');
+const outputs = ['tier', 'dimWeight', 'actualWeight', 'billable', 'fba', 'referral', 'profit', 'margin', 'roi', 'breakEven'];
+const tierLabels = { small_standard: 'Small Standard', large_standard: 'Large Standard', large_bulky: 'Large Bulky', extra_large: 'Extra Large' };
+const presets = {
+  accessory: [19.99, 5, 0.8, 15, 6, 4, 0.5, 0.25],
+  home: [34.99, 10, 1.5, 15, 12, 8, 4, 2],
+  bulky: [59.99, 20, 3, 15, 24, 12, 8, 8]
+};
+const inputIds = ['price', 'cost', 'firstLeg', 'commissionPct', 'lenIn', 'widIn', 'heiIn', 'weightLb'];
+const usd = value => value == null ? 'N/A' : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
+const pounds = value => value.toFixed(3);
+function render() {
+  if (!form.checkValidity()) {
+    error.textContent = 'Enter finite positive price, dimensions and weight; costs must be zero or more and referral rate must be below 100%.';
+    outputs.forEach(id => { document.getElementById(id).textContent = '—'; });
+    return;
+  }
+  const numbers = Object.fromEntries(inputIds.map(id => [id, document.getElementById(id).valueAsNumber]));
+  const result = calculate({ price: numbers.price, cost: numbers.cost, firstLeg: numbers.firstLeg,
+    commissionRate: numbers.commissionPct / 100, weightLb: numbers.weightLb,
+    dimsIn: { lenIn: numbers.lenIn, widIn: numbers.widIn, heiIn: numbers.heiIn } });
+  if (![result.fbaFee, result.profit, result.dimWeightLb, result.billableLb, result.breakEven].every(Number.isFinite)) {
+    error.textContent = 'These values are outside the calculator’s numeric range. Use smaller finite inputs.';
+    outputs.forEach(id => { document.getElementById(id).textContent = '—'; });
+    return;
+  }
+  error.textContent = '';
+  const values = { tier: tierLabels[result.tier], dimWeight: pounds(result.dimWeightLb),
+    actualWeight: pounds(result.actualWeightLb), billable: pounds(result.billableLb),
+    fba: usd(result.fbaFee), referral: usd(result.commission), profit: usd(result.profit),
+    margin: result.marginPct.toFixed(2) + '%', roi: result.roiPct == null ? 'N/A (zero cost basis)' : result.roiPct.toFixed(2) + '%',
+    breakEven: usd(result.breakEven) };
+  outputs.forEach(id => { document.getElementById(id).textContent = values[id]; });
+  document.getElementById('profit').classList.toggle('loss', result.profit < 0);
+}
+form.addEventListener('input', render);
+form.addEventListener('submit', event => event.preventDefault());
+document.querySelectorAll('[data-preset]').forEach(button => button.addEventListener('click', () => {
+  presets[button.dataset.preset].forEach((value, i) => { document.getElementById(inputIds[i]).value = value; });
+  render();
+}));
+render();
+
+</script>
+</body>
+</html>
