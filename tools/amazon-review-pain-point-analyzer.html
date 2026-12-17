@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Amazon Review Pain-Point Analyzer (Paste Text or CSV) — ReviewHarbor</title>
+<meta name="description" content="Analyze Amazon 1-star and 2-star competitor reviews locally in your browser. Cluster recurring product defects, sizing, shipping, and usability complaints, spot top complaint phrases, and export a clean pain-point brief CSV.">
+<link rel="canonical" href="https://reviewharbor.romain-ai.com/tools/amazon-review-pain-point-analyzer.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Amazon Review Pain-Point Analyzer (Paste Text or CSV) — ReviewHarbor">
+<meta property="og:description" content="Analyze Amazon 1-star and 2-star competitor reviews locally in your browser. Cluster recurring product defects, sizing, shipping, and usability complaints, spot top complaint phrases, and export a clean pain-point brief CSV.">
+<meta property="og:url" content="https://reviewharbor.romain-ai.com/tools/amazon-review-pain-point-analyzer.html">
+<meta property="og:image" content="https://reviewharbor.romain-ai.com/assets/promo-440x280.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Amazon Review Pain-Point Analyzer (Paste Text or CSV) — ReviewHarbor">
+<meta name="twitter:description" content="Analyze Amazon 1-star and 2-star competitor reviews locally in your browser. Cluster recurring product defects, sizing, shipping, and usability complaints, spot top complaint phrases, and export a clean pain-point brief CSV.">
+<meta name="twitter:image" content="https://reviewharbor.romain-ai.com/assets/promo-440x280.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+[hidden]{display:none!important}
+.analyzer-page{max-width:1080px;overflow-wrap:anywhere}
+.hero{padding-top:28px}
+.hero h1{font-size:36px;line-height:1.16;margin:8px 0 12px}
+.hero .sub{color:var(--muted);max-width:780px;margin:0}
+.local-note{display:inline-block;margin:14px 0 0;padding:8px 12px;border:1px solid var(--ok);border-radius:10px;color:var(--text);font-size:14px;background:rgba(46,204,113,.07)}
+.promo-strip{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px;margin:18px 0;background:var(--card);border:1px solid var(--accent);border-radius:14px}
+.promo-strip h2{font-size:20px;margin:0 0 6px}
+.promo-strip p{color:var(--muted);margin:0;max-width:720px;font-size:14.5px}
+.promo-strip .cta{margin-top:0;white-space:normal;flex:0 0 auto;text-align:center}
+.disclaimer{padding:14px 16px;border:1px solid #677381;border-left:4px solid var(--accent);border-radius:10px;margin:16px 0;color:var(--text);font-size:14px;background:#151922}
+.tool-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+.tool-panel h2{font-size:23px;margin-bottom:8px}
+.field-label{display:block;font-size:14px;color:var(--muted);margin:12px 0 6px;font-weight:600}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+button,.file-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#222836;color:var(--text);border:1px solid #596377;border-radius:9px;padding:10px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;line-height:1.3}
+button:hover,.file-btn:hover{border-color:var(--accent);background:#283246}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary,.cta.primary{background:var(--accent);border-color:var(--accent);color:#fff;margin-top:0}
+button.primary:hover{filter:brightness(1.08)}
+.file-btn{position:relative;overflow:hidden}
+.file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.dropzone{border:1px dashed #596377;border-radius:12px;padding:16px;text-align:center;color:var(--muted);background:#12151c;font-size:14px;margin:10px 0 12px}
+.dropzone.drag{border-color:var(--accent);background:#1b2230;color:var(--text)}
+textarea{display:block;width:100%;min-height:190px;resize:vertical;margin-top:6px;padding:12px;border:1px solid #596377;border-radius:10px;background:var(--bg);color:var(--text);font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+textarea:focus-visible,button:focus-visible,.file-btn:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.badge{display:inline-block;font-size:12px;color:var(--ok);border:1px solid var(--ok);border-radius:999px;padding:2px 10px;margin:0}
+.status{color:var(--muted);font-size:14px;margin:10px 0 0;min-height:1.4em}
+.error{color:#ff9e9e;background:rgba(255,120,120,.08);border:1px solid rgba(255,158,158,.45);border-radius:9px;padding:10px 12px;margin:10px 0 0;font-size:14px}
+.results-section{margin-top:26px}
+.results-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.results-head h2{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0 22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.kpi .label{color:var(--muted);font-size:13px;margin:0 0 6px}
+.kpi .value{font-size:24px;font-weight:700;line-height:1.2;margin:0;overflow-wrap:anywhere}
+.kpi .hint{color:var(--muted);font-size:12.5px;margin:6px 0 0}
+.kpi .value.compact{font-size:18px}
+h3{font-size:17px;margin:22px 0 8px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);max-width:100%}
+.pain-table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+.pain-table caption{text-align:left;padding:10px 12px 4px;color:var(--muted);font-size:13px}
+.pain-table th,.pain-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.pain-table thead th{color:var(--text);font-size:12.5px;letter-spacing:.2px;background:#1c202a;white-space:nowrap}
+.pain-table tbody tr:last-child td{border-bottom:0}
+.pain-table tbody tr.clickable{cursor:pointer}
+.pain-table tbody tr.clickable:hover{background:#1b2230}
+.pain-table tbody tr.active-row{background:#1c2638}
+.theme-btn{display:inline;background:none;border:0;padding:0;color:var(--text);font:inherit;font-weight:600;text-align:left;cursor:pointer;line-height:1.4}
+.theme-btn:hover{color:var(--accent);background:none}
+.bar{height:6px;border-radius:999px;background:#262b36;margin-top:6px;width:120px;max-width:100%;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--accent)}
+.prio{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.prio.p0{color:#ffb4b4;background:rgba(255,120,120,.14);border:1px solid rgba(255,158,158,.45)}
+.prio.p1{color:#ffd58a;background:rgba(255,200,90,.12);border:1px solid rgba(255,213,138,.4)}
+.prio.p2{color:var(--muted);background:#1b202b;border:1px solid var(--line)}
+.quote{color:var(--muted);font-size:13px;margin:0 0 4px;max-width:420px}
+.quote:last-child{margin-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px;color:var(--text)}
+.chip strong{color:var(--accent);margin-left:4px}
+.fine{color:var(--muted);font-size:13.5px}
+.detail-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}
+.detail-head h3{margin:0}
+.review-text{max-width:460px;color:var(--muted);font-size:13.5px}
+.related{padding:24px 0 8px;border-top:1px solid var(--line);margin-top:26px}
+.related h2{font-size:20px;margin-bottom:10px}
+.related-links{display:flex;flex-wrap:wrap;gap:8px 18px}
+.related-links a{color:var(--accent)}
+footer{padding:24px 20px 44px;text-align:center;color:var(--muted);font-size:14px}
+footer p{margin:6px 0}
+@media(max-width:640px){
+ .hero h1{font-size:29px}
+ .tool-panel{padding:16px}
+ .promo-strip{flex-direction:column;align-items:flex-start;padding:16px}
+ .promo-strip .cta{width:100%}
+ .toolbar{gap:8px}
+ button,.file-btn{padding:9px 12px}
+ .kpis{grid-template-columns:1fr 1fr}
+ .kpi .value{font-size:21px}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ReviewHarbor Free Amazon Review Pain-Point Analyzer",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "url": "https://reviewharbor.romain-ai.com/tools/amazon-review-pain-point-analyzer.html"
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">ReviewHarbor</a>
+  <nav aria-label="Main navigation">
+    <a href="/">Home</a>
+    <a href="/tools/amazon-fba-margin-calculator.html">FBA Calculator</a>
+    <a href="/guides/amazon-1-star-review-analysis.html">Review Guide</a>
+  </nav>
+</header>
+
+<main class="analyzer-page">
+  <section class="hero">
+    <p class="eyebrow">Free browser-local review analyzer</p>
+    <h1>Amazon Review Pain-Point Analyzer</h1>
+    <p class="sub">Turn competitor 1-star and 2-star reviews into clear, repeatable pain points. Paste plain text or upload a ReviewHarbor CSV export to see deterministic theme clusters, top complaint phrases and a clean summary CSV you can share.</p>
+    <p class="local-note">100% local in your browser — your review text and CSV never leave your device</p>
+  </section>
+
+  <aside class="promo-strip" aria-label="ReviewHarbor Chrome extension">
+    <div>
+      <h2>Stop copying Amazon reviews by hand</h2>
+      <p>ReviewHarbor v1.0.1 is a Chrome MV3 Side Panel. Open it on any amazon.com product page to read the current page automatically and preselect 1–2 star reviews by default (up to 40 per run). Export them to CSV and drag the file into this page, or generate an AI pain-point breakdown plus an FBA margin estimate inside the extension in about 30 seconds. Free 10 analyses, no card required.</p>
+    </div>
+    <a class="cta" href="https://chromewebstore.google.com/detail/reviewharbor/fmhaeiimgobkgoipekjmiipjhhfhaoce" rel="noopener noreferrer">Add ReviewHarbor to Chrome — 10 free analyses</a>
+  </aside>
+
+  <p class="disclaimer">This free web tool runs deterministic keyword &amp; phrase clustering locally in your browser (no server upload, no LLM call). The default sample dataset is synthetic demo data for preview only.</p>
+
+  <section aria-labelledby="input-heading">
+    <div class="tool-panel">
+      <h2 id="input-heading">Analyze reviews</h2>
+      <p class="fine">No account, upload server, or AI call. Everything below stays in this tab.</p>
+      <div class="toolbar" aria-label="Input actions">
+        <label class="file-btn" for="file-input">Upload CSV
+          <input id="file-input" type="file" accept=".csv,text/csv,text/plain">
+        </label>
+        <button id="load-demo" type="button">Load Synthetic Demo (18 Reviews)</button>
+        <button id="clear" type="button">Clear</button>
+      </div>
+      <div id="dropzone" class="dropzone" tabindex="0">Drag and drop a .csv file here, or use Upload CSV</div>
+      <label class="field-label" for="reviews-text">Reviews: paste CSV, ReviewHarbor export, or plain text (blank-line or line-separated)</label>
+      <textarea id="reviews-text" spellcheck="false" placeholder="Paste reviews here, or drop a .csv file above…"></textarea>
+      <p class="fine">CSV columns are auto-detected: rating / stars, title, body / review_text / text / comment, verified and date. Plain text lines can start with 1 star:, 2★, or 1.0 out of 5 stars; lines without a star stay Unrated.</p>
+      <div class="toolbar">
+        <button id="analyze" class="primary" type="button">Analyze Reviews</button>
+        <button id="export" type="button" disabled>Export Pain-Point Brief CSV</button>
+        <span id="demo-badge" class="badge" hidden>Synthetic Demo Dataset</span>
+      </div>
+      <p id="status" class="status" role="status"></p>
+      <p id="error" class="error" role="alert" hidden></p>
+    </div>
+  </section>
+
+  <section id="results" class="results-section" hidden aria-labelledby="results-heading">
+    <div class="results-head">
+      <h2 id="results-heading">Pain-point overview</h2>
+      <span id="results-demo" class="badge" hidden>Synthetic Demo Dataset</span>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><p class="label">Total Reviews Analyzed</p><p class="value" id="kpi-total">0</p><p class="hint" id="kpi-rated-hint"></p></div>
+      <div class="kpi"><p class="label">1–2★ Share</p><p class="value" id="kpi-share">N/A (Unrated)</p><p class="hint" id="kpi-share-hint"></p></div>
+      <div class="kpi"><p class="label">Categorized Pain-Point Mentions</p><p class="value" id="kpi-mentions">0</p><p class="hint" id="kpi-mentions-hint"></p></div>
+      <div class="kpi"><p class="label">Top Complaint Theme</p><p class="value compact" id="kpi-top">—</p><p class="hint" id="kpi-top-hint"></p></div>
+    </div>
+
+    <h3>Theme breakdown <span class="fine">(deterministic keyword matcher)</span></h3>
+    <p class="fine">Sorted by matched reviews. Click a theme row to filter the review details below. Priority: P0 ≥ 30%, P1 15–29%, P2 &lt; 15%. Quotes are redacted and capped at 140 characters.</p>
+    <div class="table-wrap">
+      <table class="pain-table">
+        <thead><tr><th scope="col">Theme</th><th scope="col">Reviews</th><th scope="col">Share</th><th scope="col">Priority</th><th scope="col">Redacted excerpts</th></tr></thead>
+        <tbody id="theme-tbody"></tbody>
+      </table>
+    </div>
+
+    <h3>Top repeated 2-word &amp; 3-word complaint phrases</h3>
+    <p class="fine">Stop words removed. Counted once per review; at least 2 reviews, top 10 phrases.</p>
+    <div id="phrase-list" class="chips"></div>
+    <p id="phrase-note" class="fine"></p>
+
+    <div class="detail-head">
+      <h3 id="detail-title">Review details</h3>
+      <button id="show-all" type="button">Show all reviews</button>
+    </div>
+    <p id="detail-note" class="fine"></p>
+    <div class="table-wrap">
+      <table class="pain-table">
+        <thead><tr><th scope="col">Rating</th><th scope="col">Title</th><th scope="col">Review (redacted)</th><th scope="col">Matched themes</th></tr></thead>
+        <tbody id="review-tbody"></tbody>
+      </table>
+    </div>
+
+    <aside class="promo-strip" aria-label="ReviewHarbor Chrome extension">
+      <div>
+        <h2>Stop copying Amazon reviews by hand</h2>
+        <p>ReviewHarbor v1.0.1 (Chrome MV3 Side Panel) reads the amazon.com product page you already have open, preselects 1–2 star reviews by default (up to 40), and lets you export a CSV for this analyzer. Inside the extension, generate an AI pain-point breakdown and FBA margin estimate in about 30 seconds. Free 10 analyses, no card required.</p>
+      </div>
+      <a class="cta" href="https://chromewebstore.google.com/detail/reviewharbor/fmhaeiimgobkgoipekjmiipjhhfhaoce" rel="noopener noreferrer">Add ReviewHarbor to Chrome — 10 free analyses</a>
+    </aside>
+  </section>
+
+  <section class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related tools &amp; guides</h2>
+    <div class="related-links">
+      <a href="/">ReviewHarbor home</a>
+      <a href="/tools/amazon-fba-margin-calculator.html">Free FBA Margin Calculator</a>
+      <a href="/guides/amazon-1-star-review-analysis.html">Amazon 1-Star Review Analysis Guide</a>
+      <a href="/guides/amazon-fba-competitor-review-pain-points.html">FBA Competitor Review Pain-Point Guide</a>
+      <a href="/guides/export-amazon-reviews-to-csv.html">Export Amazon Reviews to CSV Guide</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><a href="/">ReviewHarbor</a> · <a href="/tools/amazon-review-pain-point-analyzer.html">Review Pain-Point Analyzer</a> · <a href="/tools/amazon-fba-margin-calculator.html">FBA Calculator</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></p>
+  <p class="fine">Not affiliated with Amazon.com, Inc. or its subsidiaries. All third-party trademarks belong to their respective owners. Deterministic keyword analysis, not an AI model; verify findings against the original reviews.</p>
+</footer>
+
+<script>
+(function (global) {
+  'use strict';
+
+  var THEMES = [
+    { id: 'build', name: 'Build Quality & Defects', keywords: ['leak', 'crack', 'broke', 'broken', 'defect', 'flimsy', 'cheap plastic', 'stopped working', 'dead', 'rattle', 'malfunction', 'rust'] },
+    { id: 'sizing', name: 'Sizing, Fit & Dimensions', keywords: ['too small', 'too big', "doesn't fit", 'tight', 'loose', 'wrong size', 'smaller than expected', 'incompatible', "lid won't fit"] },
+    { id: 'power', name: 'Battery, Power & Heating', keywords: ['battery', 'charge', 'charging', 'overheat', 'hot', 'cold', 'lukewarm', 'usb', 'cord', 'cable', 'power', "won't turn on"] },
+    { id: 'packaging', name: 'Packaging & Shipping Damage', keywords: ['damaged', 'crushed', 'dented', 'box', 'packaging', 'scratched', 'arrived broken', 'opened', 'used item'] },
+    { id: 'missing', name: 'Missing Parts & Accessories', keywords: ['missing', 'no manual', 'no cable', 'incomplete', "didn't include", 'without', 'seal missing', 'gasket'] },
+    { id: 'usability', name: 'Usability & Instructions', keywords: ['hard to clean', 'difficult', 'confusing', 'instructions', 'manual', 'complicated', 'messy', 'awkward', 'loud', 'noisy'] },
+    { id: 'value', name: 'Value & Price Expectations', keywords: ['overpriced', 'not worth', 'waste of money', 'refund', 'return', 'disappointed', 'false advertising', 'misleading'] },
+    { id: 'support', name: 'Customer Support & Warranty', keywords: ['support', 'warranty', 'customer service', 'no response', 'replacement', 'seller'] }
+  ];
+
+  function escapeRegex(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function wordPattern(word) {
+    if (word.indexOf("'") !== -1) {
+      var escaped = escapeRegex(word);
+      return escaped.replace(/\\'/g, "['’]");
+    }
+    if (/y$/.test(word) && word.length > 2 && !/[aeiou]y$/.test(word)) {
+      return escapeRegex(word.slice(0, -1)) + '(?:y|ies|ied|ier)';
+    }
+    if (/e$/.test(word)) {
+      return escapeRegex(word.slice(0, -1)) + '(?:e|es|ed|ing|er|ers|ive)?';
+    }
+    if (/s$/.test(word) && !/ss$/.test(word)) {
+      return escapeRegex(word.slice(0, -1)) + '(?:s|es|ed|d|ing|ive|ly)?';
+    }
+    return escapeRegex(word) + '(?:s|es|ed|d|ing|ive|ly)?';
+  }
+
+  var compiledThemes = {};
+  THEMES.forEach(function (theme) {
+    var parts = theme.keywords.map(function (kw) {
+      return '(?:' + kw.toLowerCase().split(/\s+/).map(wordPattern).join('\\s+') + ')';
+    });
+    compiledThemes[theme.id] = new RegExp('\\b(?:' + parts.join('|') + ')\\b', 'i');
+  });
+
+  function normalizeText(text) {
+    return String(text == null ? '' : text).toLowerCase().replace(/[’]/g, "'");
+  }
+
+  function reviewText(review) {
+    var title = String(review && review.title != null ? review.title : '').trim();
+    var body = String(review && review.body != null ? review.body : '').trim();
+    if (title && body) return title + ' — ' + body;
+    return title || body || '';
+  }
+
+  function matchesTheme(theme, review) {
+    return compiledThemes[theme.id].test(normalizeText(reviewText(review)));
+  }
+
+  function parseCSV(text) {
+    var s = String(text == null ? '' : text).replace(/^\uFEFF/, '');
+    var rows = [];
+    var row = [];
+    var field = '';
+    var inQuotes = false;
+    var i = 0;
+    while (i < s.length) {
+      var ch = s.charAt(i);
+      if (inQuotes) {
+        if (ch === '"') {
+          if (s.charAt(i + 1) === '"') { field += '"'; i += 2; }
+          else { inQuotes = false; i += 1; }
+        } else { field += ch; i += 1; }
+      } else if (ch === '"' && field === '') {
+        inQuotes = true; i += 1;
+      } else if (ch === ',') {
+        row.push(field); field = ''; i += 1;
+      } else if (ch === '\r' || ch === '\n') {
+        if (ch === '\r' && s.charAt(i + 1) === '\n') i += 2; else i += 1;
+        row.push(field); field = ''; rows.push(row); row = [];
+      } else {
+        field += ch; i += 1;
+      }
+    }
+    if (field !== '' || row.length > 0) { row.push(field); rows.push(row); }
+    return rows;
+  }
+
+  function neutralizeFormula(value) {
+    var s = value == null ? '' : String(value);
+    if (/^[=+\-@\t\r]/.test(s) || /^\s+[=+\-@]/.test(s)) return "'" + s;
+    return s;
+  }
+
+  function csvEscape(value) {
+    var s = value == null ? '' : String(value);
+    if (/[",\r\n]/.test(s) || /^\s|\s$/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function toCsv(rows, options) {
+    var safe = !options || options.safeFormulas !== false;
+    return rows.map(function (row) {
+      return row.map(function (cell) {
+        var value = safe ? neutralizeFormula(cell) : cell;
+        return csvEscape(value);
+      }).join(',');
+    }).join('\r\n') + '\r\n';
+  }
+
+  function parseRating(raw) {
+    if (raw == null) return null;
+    if (typeof raw === 'number') {
+      return Number.isFinite(raw) && raw >= 1 && raw <= 5 ? Math.round(raw * 10) / 10 : null;
+    }
+    var s = String(raw).trim();
+    if (!s) return null;
+    var m = s.match(/(\d+(?:\.\d+)?)/);
+    if (!m) return null;
+    var n = Number(m[1]);
+    if (!Number.isFinite(n) || n < 1 || n > 5) return null;
+    return Math.round(n * 10) / 10;
+  }
+
+  function parseVerified(raw) {
+    if (raw == null) return null;
+    var s = String(raw).trim().toLowerCase();
+    if (!s) return null;
+    if (/^(yes|true|1|y|verified)$/.test(s)) return true;
+    if (/^(no|false|0|n|unverified)$/.test(s)) return false;
+    return s;
+  }
+
+  var HEADER_ALIASES = {
+    rating: ['rating', 'stars', 'star rating', 'review rating', 'score', 'star', 'stars count'],
+    title: ['title', 'review title', 'headline', 'review headline'],
+    body: ['body', 'review text', 'text', 'comment', 'comments', 'review', 'review body', 'content', 'review content'],
+    verified: ['verified', 'verified purchase', 'verified buyer'],
+    date: ['date', 'review date', 'submitted at', 'created at']
+  };
+
+  function normalizeHeader(h) {
+    return String(h == null ? '' : h).replace(/^\uFEFF/, '').trim().toLowerCase().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ');
+  }
+
+  function mapColumns(headerRow) {
+    var headers = (headerRow || []).map(function (h) { return String(h == null ? '' : h).trim(); });
+    var norm = headers.map(normalizeHeader);
+    function find(keys, substrings) {
+      var i;
+      for (i = 0; i < norm.length; i++) {
+        if (keys.indexOf(norm[i]) !== -1) return { index: i, exact: true };
+      }
+      for (i = 0; i < norm.length; i++) {
+        for (var j = 0; j < substrings.length; j++) {
+          if (norm[i].indexOf(substrings[j]) !== -1) return { index: i, exact: false };
+        }
+      }
+      return { index: -1, exact: false };
+    }
+    var ratingHit = find(HEADER_ALIASES.rating, ['rating', 'star']);
+    var titleHit = find(HEADER_ALIASES.title, ['title', 'headline']);
+    var bodyHit = find(HEADER_ALIASES.body, ['review text', 'review body', 'body text', 'comment', 'content']);
+    var verifiedHit = find(HEADER_ALIASES.verified, ['verified']);
+    var dateHit = find(HEADER_ALIASES.date, ['review date', 'submitted at', 'created at']);
+    var hits = [ratingHit, titleHit, bodyHit, verifiedHit, dateHit];
+    var exactCount = hits.filter(function (h) { return h.index !== -1 && h.exact; }).length;
+    var matchedCount = hits.filter(function (h) { return h.index !== -1; }).length;
+    var rating = ratingHit.index;
+    var title = titleHit.index;
+    var body = bodyHit.index;
+    var verified = verifiedHit.index;
+    var date = dateHit.index;
+    var recognized = exactCount >= 1 || matchedCount >= 2;
+    return { headers: headers, rating: rating, title: title, body: body, verified: verified, date: date, recognized: recognized, hasText: body !== -1 || title !== -1 };
+  }
+
+  var STAR_PREFIXES = [
+    /^(?:rated\s+)?(\d+(?:\.\d+)?)\s*out\s+of\s+5\s*stars?\s*[:\-–—]?\s*/i,
+    /^(\d+(?:\.\d+)?)\s*(?:stars?|★)\s*[:\-–—]?\s*/i,
+    /^(?:review\s+)?rating\s*[:=]\s*(\d+(?:\.\d+)?)\s*(?:out\s+of\s+5\s*stars?|stars?|★)?\s*[:\-–—]?\s*/i
+  ];
+
+  function parsePlainText(text) {
+    var normalized = String(text == null ? '' : text).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').trim();
+    if (!normalized) return [];
+    var parts = /\n[ \t]*\n/.test(normalized) ? normalized.split(/\n[ \t]*\n+/) : normalized.split(/\n+/);
+    var reviews = [];
+    parts.forEach(function (part) {
+      var segment = part.replace(/\s*\n\s*/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!segment) return;
+      var rating = null;
+      var body = segment;
+      for (var i = 0; i < STAR_PREFIXES.length; i++) {
+        var m = body.match(STAR_PREFIXES[i]);
+        if (m) {
+          var n = parseRating(m[1]);
+          if (n !== null) {
+            rating = n;
+            body = body.slice(m[0].length).trim();
+            break;
+          }
+        }
+      }
+      if (!body) return;
+      reviews.push({ rating: rating, title: '', body: body, verified: null, date: '' });
+    });
+    return reviews;
+  }
+
+  function isBlankRow(row) {
+    return !row || row.every(function (c) { return String(c == null ? '' : c).trim() === ''; });
+  }
+
+  function analyzeInput(raw) {
+    var text = String(raw == null ? '' : raw);
+    if (!text.replace(/^\uFEFF/, '').trim()) {
+      throw new Error('Paste some reviews or upload a CSV first. Nothing was analyzed.');
+    }
+    var rows = parseCSV(text);
+    var firstNonEmpty = null;
+    for (var r = 0; r < rows.length; r++) {
+      if (!isBlankRow(rows[r])) { firstNonEmpty = r; break; }
+    }
+    if (firstNonEmpty === null) {
+      throw new Error('Paste some reviews or upload a CSV first. Nothing was analyzed.');
+    }
+    var headerMap = mapColumns(rows[firstNonEmpty]);
+    var reviews = [];
+    var mode = 'text';
+    var detected = null;
+    if (rows.length - firstNonEmpty >= 2 && headerMap.recognized) {
+      mode = 'csv';
+      if (!headerMap.hasText) {
+        throw new Error('No review text column was found. Use a CSV column named body, review_text, text or comment.');
+      }
+      for (var i = firstNonEmpty + 1; i < rows.length; i++) {
+        var row = rows[i];
+        if (isBlankRow(row)) continue;
+        var title = headerMap.title !== -1 ? String(row[headerMap.title] == null ? '' : row[headerMap.title]).trim() : '';
+        var body = headerMap.body !== -1 ? String(row[headerMap.body] == null ? '' : row[headerMap.body]).trim() : '';
+        if (!title && !body) continue;
+        reviews.push({
+          rating: headerMap.rating !== -1 ? parseRating(row[headerMap.rating]) : null,
+          title: title,
+          body: body || title,
+          verified: headerMap.verified !== -1 ? parseVerified(row[headerMap.verified]) : null,
+          date: headerMap.date !== -1 ? String(row[headerMap.date] == null ? '' : row[headerMap.date]).trim() : ''
+        });
+      }
+      detected = {
+        rating: headerMap.rating !== -1 ? headerMap.headers[headerMap.rating] : null,
+        title: headerMap.title !== -1 ? headerMap.headers[headerMap.title] : null,
+        body: headerMap.body !== -1 ? headerMap.headers[headerMap.body] : null,
+        verified: headerMap.verified !== -1 ? headerMap.headers[headerMap.verified] : null,
+        date: headerMap.date !== -1 ? headerMap.headers[headerMap.date] : null
+      };
+      if (!reviews.length) {
+        throw new Error('No review text was found in the CSV rows. Check that your text column has content.');
+      }
+    } else {
+      reviews = parsePlainText(text);
+      if (!reviews.length) {
+        throw new Error('No review text was found. Paste one review per line or upload a CSV with a review text column.');
+      }
+    }
+    return { reviews: reviews, mode: mode, detectedColumns: detected };
+  }
+
+  function sanitizeQuote(text, maxLength) {
+    var limit = maxLength || 140;
+    var s = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+    s = s.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email]');
+    s = s.replace(/https?:\/\/\S+/gi, '[link]').replace(/\bwww\.\S+/gi, '[link]');
+    s = s.replace(/@[A-Za-z0-9_]+/g, '[handle]');
+    s = s.replace(/\+?\d[\d\-\s]{5,}\d/g, '[number]');
+    if (s.length > limit) s = s.slice(0, limit - 3).trimEnd() + '...';
+    return s;
+  }
+
+  function priorityFor(sharePct) {
+    if (sharePct >= 30) return 'P0';
+    if (sharePct >= 15) return 'P1';
+    return 'P2';
+  }
+
+  var STOP_WORDS = new Set(('a,an,and,are,as,at,be,been,being,but,by,can,could,did,do,does,doing,for,from,had,has,have,he,her,hers,him,his,how,i,if,in,into,is,it,its,me,my,of,on,or,our,ours,she,should,so,some,such,than,that,the,their,them,then,there,these,they,this,those,to,too,up,us,was,we,were,what,when,where,which,while,who,why,will,with,would,you,your,yours,after,before,about,above,again,all,also,am,any,because,below,between,both,down,during,each,few,further,here,just,more,most,now,off,once,only,other,out,over,own,same,through,under,until,very,get,got,getting,really,still,even,much,many,one,two,three,day,days,week,weeks,time,times,around,don\'t,doesn\'t,didn\'t,isn\'t,wasn\'t,aren\'t,weren\'t,can\'t,couldn\'t,shouldn\'t,wouldn\'t,i\'m,i\'ve,i\'d,i\'ll,it\'s,that\'s,there\'s,they\'re,we\'re,you\'re,we\'ve,they\'ve,you\'ve,he\'s,she\'s,let').split(','));
+  STOP_WORDS.delete('not');
+  STOP_WORDS.delete('no');
+
+  function extractPhrases(reviews) {
+    var counts = new Map();
+    reviews.forEach(function (review) {
+      var text = normalizeText(reviewText(review));
+      var chunks = text.split(/[.!?;:\n\r]+/);
+      var seen = new Set();
+      chunks.forEach(function (chunk) {
+        var tokens = chunk.split(/[^a-z0-9']+/).filter(function (t) {
+          return t.length >= 2 && /^[a-z][a-z'-]*$/.test(t) && !STOP_WORDS.has(t);
+        });
+        for (var n = 2; n <= 3; n++) {
+          for (var i = 0; i + n <= tokens.length; i++) {
+            var phrase = tokens.slice(i, i + n).join(' ');
+            if (phrase.length >= 5) seen.add(phrase);
+          }
+        }
+      });
+      seen.forEach(function (phrase) {
+        counts.set(phrase, (counts.get(phrase) || 0) + 1);
+      });
+    });
+    return Array.from(counts.entries())
+      .filter(function (entry) { return entry[1] >= 2; })
+      .sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); })
+      .slice(0, 10)
+      .map(function (entry) { return { phrase: entry[0], count: entry[1] }; });
+  }
+
+  function analyzeReviews(reviews) {
+    var total = reviews.length;
+    var rated = reviews.filter(function (r) { return typeof r.rating === 'number' && r.rating >= 1 && r.rating <= 5; });
+    var low = rated.filter(function (r) { return r.rating <= 2; });
+    var sharePct = rated.length ? (low.length / rated.length) * 100 : null;
+    var themeResults = THEMES.map(function (theme, order) {
+      var matched = [];
+      reviews.forEach(function (review, index) {
+        if (matchesTheme(theme, review)) matched.push({ review: review, index: index });
+      });
+      var count = matched.length;
+      var share = total ? (count / total) * 100 : 0;
+      var excerptSource = matched.slice().sort(function (a, b) {
+        return reviewText(b.review).length - reviewText(a.review).length || a.index - b.index;
+      }).slice(0, 2);
+      var quotes = [];
+      excerptSource.forEach(function (item) {
+        var q = sanitizeQuote(reviewText(item.review), 140);
+        if (q && quotes.indexOf(q) === -1) quotes.push(q);
+      });
+      return {
+        id: theme.id,
+        name: theme.name,
+        keywords: theme.keywords.slice(),
+        count: count,
+        share: share,
+        shareLabel: share.toFixed(1),
+        priority: priorityFor(share),
+        quotes: quotes,
+        order: order
+      };
+    });
+    var sortedThemes = themeResults.slice().sort(function (a, b) {
+      return b.count - a.count || a.order - b.order;
+    });
+    var topTheme = sortedThemes.length && sortedThemes[0].count > 0 ? sortedThemes[0] : null;
+    var totalMentions = themeResults.reduce(function (sum, t) { return sum + t.count; }, 0);
+    var matchedReviews = reviews.filter(function (review) {
+      return THEMES.some(function (theme) { return matchesTheme(theme, review); });
+    }).length;
+    return {
+      totalReviews: total,
+      ratedCount: rated.length,
+      unratedCount: total - rated.length,
+      lowStarCount: low.length,
+      oneTwoShare: sharePct,
+      totalMentions: totalMentions,
+      matchedReviewCount: matchedReviews,
+      topTheme: topTheme ? { id: topTheme.id, name: topTheme.name, count: topTheme.count, share: topTheme.share } : null,
+      themes: sortedThemes,
+      phrases: extractPhrases(reviews)
+    };
+  }
+
+  function buildBriefCSV(result) {
+    var rows = [['Theme', 'Review Count', 'Share %', 'Priority', 'Sample Verbatim Quotes']];
+    var positive = (result && result.themes ? result.themes : []).filter(function (t) { return t.count > 0; });
+    positive.forEach(function (t) {
+      rows.push([
+        t.name,
+        String(t.count),
+        Number(t.share).toFixed(1),
+        t.priority,
+        (t.quotes || []).join(' | ')
+      ]);
+    });
+    return toCsv(rows, { safeFormulas: true });
+  }
+
+  var DEMO_REVIEWS = [
+    { rating: 1, title: 'Leaks everywhere from the lid', body: 'The lid leaks everywhere when I shake it and the flimsy plastic cracked after two trips. Cheap plastic and a leaking seal, stopped working on day three.', verified: true, date: '2026-11-02' },
+    { rating: 1, title: 'Battery dies before one cup', body: 'Battery dies after one cup and charging takes forever. It gets hot near the USB port and the power cord is too short.', verified: true, date: '2026-11-03' },
+    { rating: 2, title: 'Arrived damaged and box was crushed', body: 'It arrived damaged: the box was crushed and the unit was dented. Packaging was thin and the body was scratched. Also missing the gasket and no manual.', verified: false, date: '2026-11-04' },
+    { rating: 1, title: 'Too small for two cups', body: "Too small for a morning refill and the cup doesn't fit under the spout. The lid won't fit after washing and it is incompatible with my travel mug.", verified: true, date: '2026-11-05' },
+    { rating: 2, title: 'Confusing instructions and loud pump', body: 'The manual is confusing and the instructions are complicated. It is loud and noisy in a quiet office and awkward to hold. Hard to clean in the corners.', verified: true, date: '2026-11-06' },
+    { rating: 1, title: 'Customer service never replied', body: 'Customer service had no response after three emails. Support kept asking for photos and the seller refused a replacement or a warranty claim.', verified: true, date: '2026-11-07' },
+    { rating: 1, title: 'Not worth the money', body: 'Overpriced and not worth the price. I want a refund and will return it. Disappointed and misleading product page, false advertising about espresso crema.', verified: true, date: '2026-11-08' },
+    { rating: 2, title: 'Missing cable and incomplete set', body: 'The packing list was incomplete and the box did not include the USB cable. Missing the scoop; no cable included and no manual in the box.', verified: false, date: '2026-11-09' },
+    { rating: 2, title: 'Stopped heating after a week', body: "It stopped working after one week and the heating element gets cold. The machine is dead and it won't turn on. Internal cord looks burnt and the plastic smells.", verified: true, date: '2026-11-10' },
+    { rating: 2, title: 'Defective seal and rough plastic', body: 'A defective gasket causes a leak under pressure. The plastic feels flimsy and there is a rattle inside. It looks like a cheap plastic knockoff.', verified: true, date: '2026-11-11' },
+    { rating: 3, title: 'Works but box arrived opened', body: 'The espresso maker works, but the box arrived opened and the packaging was ripped. It looked like a used item and the exterior was scratched.', verified: true, date: '2026-11-12' },
+    { rating: 1, title: 'Battery and charging failed', body: "The battery will not charge and the charging light blinks. Overheat warning came on and the USB power cable is loose. Won't turn on now.", verified: true, date: '2026-11-13' },
+    { rating: 2, title: "Lid doesn't fit and leaks", body: "The lid doesn't fit properly, so it leaks on my counter. Too tight to close and smaller than expected compared with the photos. Wrong size basket.", verified: false, date: '2026-11-14' },
+    { rating: 2, title: 'Hard to clean and confusing', body: 'Very difficult to clean the narrow spout and the instructions are confusing. The manual is complicated and the parts are awkward to reassemble. Loud grinder.', verified: true, date: '2026-11-15' },
+    { rating: 1, title: 'Damaged in shipping', body: 'Arrived damaged with a cracked casing and a crushed outer box. The packaging had no padding and the unit was dented and scratched.', verified: true, date: '2026-11-16' },
+    { rating: 2, title: 'Replacement seller ignored me', body: 'The seller sent the wrong replacement and support gave no response. Customer service blamed me and the warranty claim was confusing. Return postage is not worth it.', verified: false, date: '2026-11-17' },
+    { rating: 3, title: 'Power cord short but heats fine', body: 'The USB cord is short and the power button is awkward to reach. It heats fine without overheating, and the battery holds enough for one cup.', verified: true, date: '2026-11-18' },
+    { rating: 3, title: 'Accessories tight in the case', body: 'The accessories are a bit tight in the included case, though it fits if you remove the scoop. Easy to clean and simple to use.', verified: true, date: '2026-11-19' }
+  ];
+
+  var demoRows = [['rating', 'title', 'body', 'verified', 'date']];
+  DEMO_REVIEWS.forEach(function (r) {
+    demoRows.push([String(r.rating), r.title, r.body, r.verified ? 'Yes' : 'No', r.date]);
+  });
+  var DEMO_CSV = toCsv(demoRows, { safeFormulas: true });
+
+  global.RH_PAIN_ANALYZER = {
+    THEMES: THEMES,
+    DEMO_REVIEWS: DEMO_REVIEWS,
+    DEMO_CSV: DEMO_CSV,
+    parseCSV: parseCSV,
+    toCsv: toCsv,
+    neutralizeFormula: neutralizeFormula,
+    parseRating: parseRating,
+    mapColumns: mapColumns,
+    parsePlainText: parsePlainText,
+    analyzeInput: analyzeInput,
+    analyzeReviews: analyzeReviews,
+    matchesTheme: matchesTheme,
+    sanitizeQuote: sanitizeQuote,
+    priorityFor: priorityFor,
+    extractPhrases: extractPhrases,
+    buildBriefCSV: buildBriefCSV
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+(function (global) {
+  'use strict';
+  if (typeof document === 'undefined') return;
+  var api = global.RH_PAIN_ANALYZER;
+  if (!api) return;
+
+  var state = { result: null, reviews: [], activeTheme: null, isDemo: false, sourceLabel: '' };
+
+  function $(id) { return document.getElementById(id); }
+  function setText(id, text) { var el = $(id); if (el) el.textContent = text; }
+  function clearNode(el) { while (el && el.firstChild) el.removeChild(el.firstChild); }
+
+  function init() {
+    var fileInput = $('file-input');
+    var dropzone = $('dropzone');
+    var textarea = $('reviews-text');
+    var analyzeBtn = $('analyze');
+    var loadDemoBtn = $('load-demo');
+    var clearBtn = $('clear');
+    var exportBtn = $('export');
+    var showAllBtn = $('show-all');
+
+    function setDemoBadge(show) {
+      $('demo-badge').hidden = !show;
+      $('results-demo').hidden = !show;
+    }
+
+    function showError(message) {
+      var err = $('error');
+      err.textContent = message;
+      err.hidden = false;
+      $('results').hidden = true;
+      exportBtn.disabled = true;
+      state.result = null;
+      state.reviews = [];
+      state.activeTheme = null;
+    }
+
+    function clearError() {
+      var err = $('error');
+      err.textContent = '';
+      err.hidden = true;
+    }
+
+    function isDemoInput(raw) {
+      return String(raw == null ? '' : raw).replace(/\r\n?/g, '\n').trim() === api.DEMO_CSV.replace(/\r\n?/g, '\n').trim();
+    }
+
+    function themeButton(theme) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'theme-btn';
+      btn.textContent = theme.name;
+      btn.setAttribute('data-theme-id', theme.id);
+      btn.addEventListener('click', function (event) {
+        event.stopPropagation();
+        applyThemeFilter(theme.id);
+      });
+      return btn;
+    }
+
+    function renderThemeRows(result) {
+      var tbody = $('theme-tbody');
+      clearNode(tbody);
+      result.themes.forEach(function (theme) {
+        var tr = document.createElement('tr');
+        tr.className = 'clickable';
+        tr.setAttribute('data-theme-row', theme.id);
+        if (state.activeTheme === theme.id) tr.classList.add('active-row');
+        tr.addEventListener('click', function () { applyThemeFilter(theme.id); });
+
+        var tdTheme = document.createElement('td');
+        tdTheme.appendChild(themeButton(theme));
+        var kw = document.createElement('div');
+        kw.className = 'fine';
+        kw.textContent = theme.count + ' of ' + result.totalReviews + ' reviews matched';
+        tdTheme.appendChild(kw);
+        tr.appendChild(tdTheme);
+
+        var tdCount = document.createElement('td');
+        tdCount.textContent = String(theme.count);
+        tr.appendChild(tdCount);
+
+        var tdShare = document.createElement('td');
+        tdShare.textContent = theme.shareLabel + '%';
+        var bar = document.createElement('div');
+        bar.className = 'bar';
+        var fill = document.createElement('span');
+        fill.style.width = Math.max(0, Math.min(100, theme.share)) + '%';
+        bar.appendChild(fill);
+        tdShare.appendChild(bar);
+        tr.appendChild(tdShare);
+
+        var tdPriority = document.createElement('td');
+        var prio = document.createElement('span');
+        prio.className = 'prio ' + theme.priority.toLowerCase();
+        prio.textContent = theme.priority;
+        tdPriority.appendChild(prio);
+        tr.appendChild(tdPriority);
+
+        var tdQuotes = document.createElement('td');
+        if (theme.quotes.length) {
+          theme.quotes.forEach(function (q) {
+            var p = document.createElement('p');
+            p.className = 'quote';
+            p.textContent = '“' + q + '”';
+            tdQuotes.appendChild(p);
+          });
+        } else {
+          var none = document.createElement('span');
+          none.className = 'fine';
+          none.textContent = 'No matched reviews';
+          tdQuotes.appendChild(none);
+        }
+        tr.appendChild(tdQuotes);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderPhrases(result) {
+      var list = $('phrase-list');
+      clearNode(list);
+      if (!result.phrases.length) {
+        setText('phrase-note', 'No 2- or 3-word phrase appeared in at least 2 reviews.');
+        return;
+      }
+      result.phrases.forEach(function (item) {
+        var chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.appendChild(document.createTextNode(item.phrase + ' '));
+        var strong = document.createElement('strong');
+        strong.textContent = '×' + item.count;
+        chip.appendChild(strong);
+        list.appendChild(chip);
+      });
+      setText('phrase-note', 'Counts show how many reviews contained each 2- or 3-word phrase (stop words removed).');
+    }
+
+    function renderReviewRows() {
+      var tbody = $('review-tbody');
+      clearNode(tbody);
+      var result = state.result;
+      if (!result) return;
+      var selectedTheme = state.activeTheme ? api.THEMES.filter(function (t) { return t.id === state.activeTheme; })[0] : null;
+      var rows = state.reviews.filter(function (review) {
+        return !selectedTheme || api.matchesTheme(selectedTheme, review);
+      });
+      var limit = 100;
+      var visible = rows.slice(0, limit);
+      var detailTitle = selectedTheme ? 'Review details — ' + selectedTheme.name : 'Review details';
+      setText('detail-title', detailTitle);
+      $('show-all').hidden = !selectedTheme;
+      setText('detail-note', selectedTheme
+        ? 'Showing ' + visible.length + ' of ' + rows.length + ' reviews matching “' + selectedTheme.name + '”. Redacted excerpts.'
+        : 'Showing ' + visible.length + ' of ' + rows.length + ' analyzed reviews' + (rows.length > limit ? ' (first 100)' : '') + '.');
+      visible.forEach(function (review) {
+        var tr = document.createElement('tr');
+        var tdRating = document.createElement('td');
+        tdRating.textContent = review.rating == null ? 'Unrated' : review.rating + '★';
+        tr.appendChild(tdRating);
+
+        var tdTitle = document.createElement('td');
+        tdTitle.textContent = review.title || '—';
+        tr.appendChild(tdTitle);
+
+        var tdText = document.createElement('td');
+        tdText.className = 'review-text';
+        tdText.textContent = api.sanitizeQuote([review.title, review.body].filter(Boolean).join(' — '), 240);
+        tr.appendChild(tdText);
+
+        var tdThemes = document.createElement('td');
+        var names = api.THEMES.filter(function (theme) { return api.matchesTheme(theme, review); }).map(function (theme) { return theme.name; });
+        tdThemes.textContent = names.length ? names.join('; ') : 'Uncategorized';
+        tr.appendChild(tdThemes);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function applyThemeFilter(themeId) {
+      if (!state.result) return;
+      state.activeTheme = state.activeTheme === themeId ? null : themeId;
+      renderThemeRows(state.result);
+      renderReviewRows();
+    }
+
+    function renderResult(result, context) {
+      state.result = result;
+      state.reviews = context.reviews;
+      state.activeTheme = null;
+      state.isDemo = !!context.isDemo;
+      state.sourceLabel = context.sourceLabel || '';
+      $('results').hidden = false;
+      setDemoBadge(state.isDemo);
+      exportBtn.disabled = false;
+
+      setText('kpi-total', String(result.totalReviews));
+      setText('kpi-rated-hint', result.ratedCount + ' rated · ' + result.unratedCount + ' unrated');
+      if (result.oneTwoShare == null) {
+        setText('kpi-share', 'N/A (Unrated)');
+        setText('kpi-share-hint', 'No star ratings were provided.');
+      } else {
+        setText('kpi-share', result.oneTwoShare.toFixed(1) + '%');
+        setText('kpi-share-hint', result.lowStarCount + ' of ' + result.ratedCount + ' rated reviews are 1–2★');
+      }
+      setText('kpi-mentions', String(result.totalMentions));
+      setText('kpi-mentions-hint', result.matchedReviewCount + ' of ' + result.totalReviews + ' reviews matched at least one theme');
+      if (result.topTheme) {
+        setText('kpi-top', result.topTheme.name);
+        setText('kpi-top-hint', result.topTheme.count + ' reviews · ' + result.topTheme.share.toFixed(1) + '%');
+      } else {
+        setText('kpi-top', 'No theme matched');
+        setText('kpi-top-hint', 'No deterministic keyword matched this text.');
+      }
+      renderThemeRows(result);
+      renderPhrases(result);
+      renderReviewRows();
+      var source = context.mode === 'csv' ? 'CSV' : 'plain text';
+      var status = 'Analyzed ' + result.totalReviews + ' reviews from ' + source + '. Deterministic keyword matcher; no AI call.';
+      if (context.fileName) status += ' File: ' + context.fileName + '.';
+      if (state.isDemo) status = 'Synthetic Demo Dataset loaded: ' + result.totalReviews + ' synthetic espresso-maker reviews analyzed for preview only.';
+      setText('status', status);
+    }
+
+    function runAnalysis(options) {
+      var opts = options || {};
+      clearError();
+      try {
+        var parsed = api.analyzeInput(textarea.value);
+        var result = api.analyzeReviews(parsed.reviews);
+        renderResult(result, {
+          reviews: parsed.reviews,
+          mode: parsed.mode,
+          isDemo: opts.isDemo === true,
+          fileName: opts.fileName || ''
+        });
+      } catch (error) {
+        var message = error && error.message ? error.message : 'Could not analyze these reviews. Check the input and try again.';
+        showError(message);
+        setText('status', '');
+        setDemoBadge(false);
+      }
+    }
+
+    function handleFile(file) {
+      if (!file) return;
+      if (!/\.csv$/i.test(file.name) && !/^text\/(csv|plain)$/i.test(file.type || '')) {
+        showError('Please upload a .csv file, or paste plain text in the box below.');
+        setText('status', '');
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function () {
+        textarea.value = String(reader.result || '');
+        runAnalysis({ isDemo: false, fileName: file.name });
+      };
+      reader.onerror = function () {
+        showError('Could not read that file. Check the file and try again.');
+        setText('status', '');
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadText(filename, text, mime) {
+      var blob = new Blob([text], { type: mime || 'text/csv;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+
+    analyzeBtn.addEventListener('click', function () {
+      runAnalysis({ isDemo: isDemoInput(textarea.value), fileName: '' });
+    });
+    loadDemoBtn.addEventListener('click', function () {
+      clearError();
+      textarea.value = api.DEMO_CSV;
+      runAnalysis({ isDemo: true, fileName: '' });
+    });
+    clearBtn.addEventListener('click', function () {
+      textarea.value = '';
+      clearError();
+      state.result = null;
+      state.reviews = [];
+      state.activeTheme = null;
+      $('results').hidden = true;
+      exportBtn.disabled = true;
+      setDemoBadge(false);
+      clearNode($('theme-tbody'));
+      clearNode($('phrase-list'));
+      clearNode($('review-tbody'));
+      setText('status', 'Cleared. Paste reviews or load the synthetic demo.');
+    });
+    textarea.addEventListener('input', function () {
+      $('demo-badge').hidden = true;
+    });
+    fileInput.addEventListener('change', function () {
+      var file = fileInput.files && fileInput.files[0];
+      handleFile(file);
+      fileInput.value = '';
+    });
+    ['dragenter', 'dragover'].forEach(function (type) {
+      dropzone.addEventListener(type, function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        dropzone.classList.add('drag');
+      });
+    });
+    dropzone.addEventListener('dragleave', function (event) {
+      event.preventDefault();
+      dropzone.classList.remove('drag');
+    });
+    dropzone.addEventListener('drop', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      dropzone.classList.remove('drag');
+      var files = event.dataTransfer && event.dataTransfer.files;
+      if (files && files.length) handleFile(files[0]);
+    });
+    dropzone.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        fileInput.click();
+      }
+    });
+    showAllBtn.addEventListener('click', function () {
+      state.activeTheme = null;
+      if (state.result) {
+        renderThemeRows(state.result);
+        renderReviewRows();
+      }
+    });
+    exportBtn.addEventListener('click', function () {
+      if (!state.result) return;
+      downloadText('reviewharbor-pain-point-brief.csv', api.buildBriefCSV(state.result), 'text/csv;charset=utf-8');
+      setText('status', 'Exported reviewharbor-pain-point-brief.csv locally (no upload).');
+    });
+
+    textarea.value = api.DEMO_CSV;
+    runAnalysis({ isDemo: true, fileName: '' });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+</body>
+</html>
